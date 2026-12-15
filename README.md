@@ -19,7 +19,7 @@ native message passing. Simulated: the robot bodies, the camera pictures, the it
 Mid-size e-commerce and parts warehouses that want goods-to-person robots without a team of integration engineers.
 Two things hurt them today:
 - **Items an arm can't pick.** Mixed totes always hold some item a picking arm fails on. Those go to a manual
-  station, and teaching the arm a new kind of item takes an engineer days.
+  station, and teaching the arm a new kind of item takes an engineer's time.
 - **One fault stops everything.** In a monolithic control program one crash or stuck component can halt the floor.
 
 Verra answers both:

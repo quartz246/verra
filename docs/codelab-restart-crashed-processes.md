@@ -91,7 +91,7 @@ kill -9 <pid>                             # crash it
 The brain's log shows `robot_down: robot N` and then the robot coming back. `pidin` lists a new process with the same
 robot id. The other robots never stop.
 
-`tests/floor_test.sh` does the same on Linux automatically: it kills robot 3 half way through a 60-second floor and
+`tests/floor_test.sh` does the same on Linux automatically: it kills robot 3 about 50 seconds into a 120-second floor and
 checks that the robot was restarted, with no collisions.
 
 ## What you learned
