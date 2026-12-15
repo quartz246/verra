@@ -8,6 +8,7 @@ import harness as H
 
 STATS = r'''
 import json,collections,os
+AGENT_MODEL = os.environ.get("AGENT_MODEL", "")   # the agent model, set where it runs
 R=((os.environ.get("VERRA_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/runs/current/telemetry.jsonl")
 sk={}; names={}; tote_sku={}; first=None; last=None
 kind=collections.defaultdict(lambda:{"picks":0,"ok":0,"first_try":0,"tries":0,"shelved":0,"ok_by_tool":collections.Counter(),"miss":collections.Counter(),"programs":collections.Counter()})
@@ -68,7 +69,7 @@ def main():
     notes = "\n".join(f"- {k}: {str(cat[k])[:400]}" for k in worst if k in cat) or "(none)"
     tele = "--no-tele" not in sys.argv
     if tele: H.tele("say", case="tools", role="analyst", text="[reads %.1f hours of the shift: every pick and every miss, by item kind, tool and cause]" % D["hours"])
-    p = subprocess.run(["claude", "-p", PROMPT.format(hours=D["hours"], data=json.dumps(D["kinds"], indent=0), notes=notes), "--model", "claude-opus-5-5", "--tools", "", "--setting-sources", "", "--strict-mcp-config"],
+    p = subprocess.run(["claude", "-p", PROMPT.format(hours=D["hours"], data=json.dumps(D["kinds"], indent=0), notes=notes), *(["--model", AGENT_MODEL] if AGENT_MODEL else []), "--tools", "", "--setting-sources", "", "--strict-mcp-config"],
                        capture_output=True, text=True, timeout=600)
     text = (p.stdout or "").strip()
     if not text: print("no report:", (p.stderr or "")[-400:]); sys.exit(1)

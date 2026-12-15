@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""harness.py - runs the engineer agent (Claude Opus 5.5, headless CLI) on one adaptation job.
+"""harness.py - runs the engineer agent (an AI agent, headless CLI) on one adaptation job.
 
   harness.py skill <kind> "<catalogue line>" [--version N] [--tries 6] [--picks 60] [--seeds 21,22]
              [--control <deployed skill name>] [--base <skill .c on VERRA_SIM_HOST>]     (qnx3, Dec 13: self-improvement rounds)
@@ -11,6 +11,7 @@ It cannot deploy. This harness deploys only a file whose last gate passed, and r
 Runs on the main workstation (the owner's CLI login); build and simulator run on VERRA_SIM_HOST over ssh.
 """
 import argparse, hashlib, json, os, shlex, socket, subprocess, sys, time, textwrap
+AGENT_MODEL = os.environ.get("AGENT_MODEL", "")   # the agent model, set where it runs
 
 FLEET = os.environ.get("VERRA_SIM_HOST", "localhost")   # ssh host that has this repo built and the simulator (see docs)
 VERRA = os.environ.get("VERRA_SIM_PATH", "verra")        # repo path on that host, relative to its home
@@ -114,7 +115,7 @@ def main():
     ap.add_argument("--version", type=int, default=1); ap.add_argument("--tries", type=int, default=6)
     ap.add_argument("--picks", type=int, default=60); ap.add_argument("--seeds", default="21,22")
     ap.add_argument("--field", default="", help="folder on VERRA_SIM_HOST with field data to copy into the sandbox")
-    ap.add_argument("--model", default="claude-opus-5-5"); ap.add_argument("--no-deploy", action="store_true")
+    ap.add_argument("--model", default=AGENT_MODEL); ap.add_argument("--no-deploy", action="store_true")
     ap.add_argument("--off", type=int, default=60, help="qnx3 dev port offset for the gate's simulator (0/20/40/60), for parallel jobs")
     ap.add_argument("--control", default="", help="deployed skill name the gate compares against (default: built-in chooser)")
     ap.add_argument("--base", default="", help="path on VERRA_SIM_HOST of the skill the cell runs now; copied in as current_skill.c")
@@ -146,7 +147,7 @@ def main():
     os.chmod(g, 0o755)
     tele("start", job=job, kind=a.kind, model=a.model, tries_max=a.tries, control=a.control or "builtin")
     t0 = time.time()
-    cmd = ["claude", "-p", "Read TASK.md and do the job it describes.", "--model", a.model,
+    cmd = ["claude", "-p", "Read TASK.md and do the job it describes.", *(["--model", a.model] if a.model else []),
            "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits",
            "--tools", "Read,Write,Edit,Bash,Grep,Glob", "--allowedTools", "Bash(./gate)", "Read", "Write", "Edit", "Grep", "Glob",
            "--disallowedTools", "Agent", "WebFetch", "WebSearch", "--setting-sources", "", "--strict-mcp-config"]

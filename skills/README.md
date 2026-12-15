@@ -5,7 +5,7 @@ built-in chooser of `vr_cell` does badly on it. Each skill runs as its own proce
 a short list of attempts. The cell treats the answer as untrusted and checks it (see "The skill fence" in
 `../cell/README.md`): 50 ms budget, every attempt checked, three strikes switch the skill off on that cell.
 
-**Who wrote them.** Almost every `.c` file here was written by an engineer agent (Claude, run headless by
+**Who wrote them.** Almost every `.c` file here was written by an engineer agent (an AI agent run headless by
 `../agent/harness.py` or the floor's ops agent) and accepted only after passing a gate: the new program against the
 current one on the same simulated seeds, with a clear margin. The harness changes one line in a skill: the
 `#include` of `verra_skill.h`. The whole system was built by AI agents under the direction of one person.

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """analyst.py - the floor's analyst agent: every few minutes it reads the live floor's last minutes of picks and failures
-and writes a short findings report (Claude Opus 5.5 CLI, read-only, no tools). Telemetry: src agent, k case, case "analyst",
+and writes a short findings report (an AI agent CLI, read-only, no tools). Telemetry: src agent, k case, case "analyst",
 stage "report" {text}; k say role "analyst". It only reports; cases are opened by ops.py."""
 import json, subprocess, sys, time
 import harness as H
 
 STATS = r'''
 import json,collections,os,sys
+AGENT_MODEL = os.environ.get("AGENT_MODEL", "")   # the agent model, set where it runs
 R=((os.environ.get("VERRA_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/runs/current/telemetry.jsonl"); sz=os.path.getsize(R); f=open(R,"rb"); f.seek(max(0,sz-60_000_000)); f.readline()
 W=float(sys.argv[1]); rows=[]; last=None; sk={}
 for l in f:
@@ -52,7 +53,7 @@ def main():
             H.tele("say", case="analyst", role="analyst", text="[reads the last %d s of picks, failures and brain errors]" % w)
             try: cases = "RECENT AGENT CASES\n" + "".join(open("ops_watch.log").read().splitlines(True)[-12:])[:1500]
             except OSError: cases = ""
-            p = subprocess.run(["claude", "-p", PROMPT.format(w=w, data=data, cases=cases), "--model", "claude-opus-5-5", "--tools", "", "--setting-sources", "", "--strict-mcp-config"],
+            p = subprocess.run(["claude", "-p", PROMPT.format(w=w, data=data, cases=cases), *(["--model", AGENT_MODEL] if AGENT_MODEL else []), "--tools", "", "--setting-sources", "", "--strict-mcp-config"],
                                capture_output=True, text=True, timeout=300)
             text = (p.stdout or "").strip()
             if text:

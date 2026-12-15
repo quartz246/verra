@@ -7,7 +7,7 @@
 
 One case, start to finish (every step is a telemetry line, src "agent", k "case", so the page can show it live):
   opened    the cell's own record of the incident (strikes, rollback) is collected into INCIDENT.md
-  writing   the engineer agent (Claude Opus 5.5 CLI) gets the faulty program, the record and one command, ./gate
+  writing   the engineer agent (an AI agent CLI) gets the faulty program, the record and one command, ./gate
   gate      the gate builds the fix and runs it in the simulator against the built-in picker (pass = clear win, on time)
   review    a second, independent agent reads the incident, the old and the new program and the gate result; it can veto
   deploy    only a fix that passed the gate AND the review is built for QNX and switched on (brain command "skill")
@@ -17,6 +17,7 @@ Runs on the workstation under the owner's CLI login (like harness.py); build, si
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.request
 import harness as H
+AGENT_MODEL = os.environ.get("AGENT_MODEL", "")   # the agent model, set where it runs
 
 HUB_HTTP = os.environ.get("VERRA_HUB_HTTP", "http://127.0.0.1:9600")
 LOCAL = os.environ.get("VERRA_LOCAL", "")     # a local copy of the verra tree (cell built for Linux, world): gates and field reports run here,
@@ -184,7 +185,7 @@ def case_text(case, stage, text, **kw):
     for i, p in enumerate(parts): case_tele(case, stage, text=p, part=i + 1, parts=len(parts), **kw)
 
 def claude(prompt, cwd, tools, allowed, log):
-    cmd = ["claude", "-p", prompt, "--model", "claude-opus-5-5", "--output-format", "stream-json", "--verbose",
+    cmd = ["claude", "-p", prompt, *(["--model", AGENT_MODEL] if AGENT_MODEL else []), "--output-format", "stream-json", "--verbose",
            "--permission-mode", "acceptEdits", "--tools", tools, "--allowedTools", *allowed,
            "--disallowedTools", "Agent", "WebFetch", "WebSearch", "--setting-sources", "", "--strict-mcp-config"]
     p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); final = ""
@@ -309,7 +310,7 @@ def run_case(kind, skill, cell=None, evidence=None, tries=5, picks=150, seeds="2
         else: task = SHELF.format(catalogue=catalogue(kind), tries=tries, note=note, vs=("the program in use now (`current_skill.c`)" if control else "the built-in chooser"), tool=(TOOLTEXT if TOOLS else ""),
                                   base=("\n`current_skill.c` is the program the cell runs for this item now; start from it." if control else ""))
         open(os.path.join(box, "TASK.md"), "w").write(task)
-        case_tele(case, "writing", attempt=attempt, model="claude-opus-5-5"); SAY.update(case=case, role="engineer")
+        case_tele(case, "writing", attempt=attempt, model=AGENT_MODEL or "default"); SAY.update(case=case, role="engineer")
         seen = set(); final = ""
         for x in claude("Read TASK.md and do the job it describes.", box, "Read,Write,Edit,Bash,Grep,Glob",
                         ["Bash(./gate)", "Bash(./gate:*)", "Bash(bash ./gate)", "Read", "Write", "Edit", "Grep", "Glob"], os.path.join(box, "engineer.jsonl")):

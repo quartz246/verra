@@ -3,7 +3,7 @@
 This folder holds the record of an automated loop in which an AI engineer agent writes a better pick program
 ("skill") for one item kind, a gate decides whether it is better, and a held-out test measures the result. Everything
 runs on the **simulated world** (`../../world`) with the real cell software built for Linux (`../../cell`). No person
-edits a program during the loop. The loop, the harness and the cell were all written by AI agents (Claude) under the
+edits a program during the loop. The loop, the harness and the cell were all written by AI agents under the
 direction of one person.
 
 ## The loop (selfimprove_loop.py, one kind at a time)
@@ -11,7 +11,7 @@ direction of one person.
 - **Round N**:
   1. field data: the current program runs 60 lines on a fresh seed (300+N). The agent gets what a field engineer
      would see: camera height maps, every attempt and whether it held. It gets no item positions and no miss reasons.
-  2. the engineer agent (Claude, headless, in a sandbox, only tool `./gate`) gets a supplier's catalogue line for the
+  2. the engineer agent (headless, in a sandbox, only tool `./gate`) gets a supplier's catalogue line for the
      kind (`../catalogue.json`), the field data and the current program, and writes a new one;
   3. the gate runs the new program against the current one on the same two seeds (21+2(N-1), 22+2(N-1)) and passes it
      only on a clear win (and only if every answer arrives within the time budget);

@@ -5,7 +5,7 @@ robots ever share a cell. It stops robots for people, restarts crashed robots, a
 Each mobile robot is its own process with a 100 Hz control loop. The picking arms are separate processes from
 `cell/`; the simulated goods come from `world/`.
 
-Written by AI agents (Claude) under one person's direction, for the QNX hackathon entry Verra.
+Written by AI agents under one person's direction, for the QNX hackathon entry Verra.
 
 ## Two programs
 

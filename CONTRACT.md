@@ -165,9 +165,9 @@ all paths are settings (VERRA_QNX_IMG, VERRA_VM_KEY, VERRA_QEMU). See docs/QNX_B
   "nudge" action that perturbs item poses, both in world/PROTOCOL.md.
 
 ## v1.6 the engineer agent (Dec 13 02:00 PST; owner: "from design to pick fully automated, agents write code on
-## the fly to adapt to changing circumstance, qnx code" and "they'd be claude opus 5.5 cli")
+## the fly to adapt to changing circumstance, qnx code" and "they'd be an AI agent cli")
 Full design: agent/AGENT.md. The short contract:
-- The agent is Claude Opus 5.5 run headless by the harness (`claude -p`) on the main workstation, with the owner's
+- The agent is an AI agent run headless by the harness (`claude -p`) on the main workstation, with the owner's
   own CLI login. No credentials on the simulation host. It can read/write only its sandbox and call ONE command, the gate.
 - It writes application-layer code only, in two forms:
   1. a FLOOR: brain/scenarios/<name>.map + specs, from a plain-language brief (design);

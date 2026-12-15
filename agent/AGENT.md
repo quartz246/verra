@@ -1,7 +1,7 @@
 # The engineer agent (design v0, Dec 13; owner: Fable)
 
 Goal: from design to pick with no person writing code. A brief becomes a floor; a new kind of item that the
-cells cannot pick becomes, minutes later, a new pick program running on QNX - written by Claude Opus 5.5,
+cells cannot pick becomes, minutes later, a new pick program running on QNX - written by an AI agent,
 fenced by fixed QNX processes.
 
 ## The one demo this must deliver (everything else is second)

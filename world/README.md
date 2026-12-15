@@ -5,7 +5,7 @@ rules that decide whether a suction or two-finger grasp holds. It exists so the 
 developed and measured without a physical arm. Nothing here is a physics engine; it is a small set of explicit rules
 (full text in `PROTOCOL.md`).
 
-**Who wrote it.** The code in this folder was written by AI agents (Claude) under the direction of one person.
+**Who wrote it.** The code in this folder was written by AI agents under the direction of one person.
 
 ## Run
     python3 worldsim.py --port 9320 --hub 127.0.0.1:9610 --ctl 127.0.0.1:9621 --scenario ecommerce --seed 1 \

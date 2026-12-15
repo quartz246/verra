@@ -9,7 +9,7 @@ the grasp chooser, the 1 kHz arm loop and the fence around add-on pick programs.
 items, the 3D camera, suction and finger physics are `../world/worldsim.py` (see `../world/README.md`). There is no
 physical arm. Every number below says what it was measured on.
 
-**Who wrote it.** The code in this folder was written by AI agents (Claude) under the direction of one person.
+**Who wrote it.** The code in this folder was written by AI agents under the direction of one person.
 
 ## Parts
 | path | what |

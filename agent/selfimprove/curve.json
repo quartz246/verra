@@ -627,7 +627,7 @@
   103
  ],
  "lines_per_arm": 600,
- "platform": "Linux build of vr_cell on the simulated world (worldsim), motion none, fully automated; agent = Claude Opus 5.5 headless via agent/harness.py, gate = cell/tools/skill_gate.sh vs the previous round's program",
+ "platform": "Linux build of vr_cell on the simulated world (worldsim), motion none, fully automated; agent = an AI agent headless via agent/harness.py, gate = cell/tools/skill_gate.sh vs the previous round's program",
  "note": "held-out runs are not bit-for-bit repeatable (3 cells share one world): round-to-round changes of 1-2 points are within run noise; a round without a gate pass keeps the previous program and its numbers",
  "noise_note": "Held-out runs are not bit-for-bit repeatable (3 cells share one simulated world). Same program, same seeds, two runs: shaft 85.2% then 86.8% done, tin_lying 98.2% then 98.7%. Treat round-to-round changes of 1-2 points as noise.",
  "ceiling_note": "ceiling = the success chance of the single best grasp a picker could choose if it knew the true item poses (searched with truth over 20 tote states, best tool; fingers None = no finger pair fits); compare it with the first-try rate, not the done rate: a line may retry, so done can pass the ceiling. It is an estimate (6 mm grid, 20 tote states), not a strict bound: polybag_v6 reached first try 0.675 against a ceiling of 0.63.",
