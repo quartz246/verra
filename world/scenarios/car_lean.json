@@ -1,0 +1,30 @@
+{
+ "name": "car_lean",
+ "about": "car_factory floor plus awkward kinds: sheet panels standing on edge against the tote wall (SKUs 7, 15, 23), a bag of loose parts (20), open-end spanners (21); gear shaft only on SKU 22. None used for training. SIMULATED world.",
+ "skus": [
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "brake_pad",
+  "small_casting",
+  "wiring_harness",
+  "lean_panel",
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "brake_pad",
+  "small_casting",
+  "wiring_harness",
+  "lean_panel",
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "parts_bag",
+  "spanner",
+  "shaft",
+  "lean_panel"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "job": "20261213-150201-spanner",
+ "kind": "spanner",
+ "name": "spanner_v3",
+ "seconds": 571,
+ "gate_runs": 4,
+ "passed": true,
+ "final": "Gate run 4 of 6 passed: `VERDICT pass`.\n\n- **What the item needed:** the spanner has to be gripped with the fingers across the shank, about 195 mm from the plain shank end, well toward the head. My gate runs put first-try success at 4% when gripping at the middle (130 mm), 8% at the computed CoM (150 mm) and 77.5% at 195 mm. The current program had its head-finding and CoM-grip logic switched off and just gripped wherever the built-in chooser pointed.\n- **What my skill does:** `skill.c` is `current_skill.c` with that logic switched on. It traces each spanner along its length, tells the head end from the shank end by the taller head, and grips 195 mm from the shank end, centred across. It puts the finger tips 6 mm below the shank top (not the built-in's height) and fixed the offset for long traces, which had pointed the wrong way. The built-in's own grasps stay as fallbacks.\n- **Numbers from the passing run:** done 100% vs 100%, 1.62 vs 2.50 tries per line (35% fewer), first try 77.5% vs 50.0%, exceptions 0 vs 0, no attempts dropped, slowest answer 0.67 ms.\n\nThe 195 mm figure comes from the success trend across runs, not from a model of the spanner. A uniform steel spanner of these sizes would balance at about 153 mm, so the simulator seems to put much more weight in the head than the stated dimensions suggest. I couldn't check that offline: python, gcc and awk all needed approval here, and the field frames' recorded geometry doesn't match their own height values.",
+ "deployed": true,
+ "sha256": "0c0b449d3942456123150a58f42a00a6e52f05082ca5593a479083f809f8d268",
+ "lines": 139,
+ "build_tail": "BUILT\n"
+}

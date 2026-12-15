@@ -1,0 +1,13 @@
+{
+ "job": "20261213-141314-heavy_sack",
+ "kind": "heavy_sack",
+ "name": "heavy_sack_v1",
+ "seconds": 591,
+ "gate_runs": 6,
+ "passed": true,
+ "final": "**What the item needed:** suction only. The fingers can't span a 150 mm sack (the jaw opens to 110 mm), and none of the 15 finger tries in the field data held. Each failed lift moves the sack it touched, the skill is planned only twice per line (once at the start, once after the single stir), and the net's backup suction points all sat on that same sack. So every later attempt in a plan has to aim at a different sack.\n\n**What `skill.c` does:** it finds each sack's crown in the height map. It takes the built-in's best suction point first, then up to 5 more of the built-in's points, each pushed at least 9 cm away from earlier attempts and onto a different sack, with my crown centroids as backups. Every attempt uses a 3 mm press, a 1200 ms dwell and a 0.12 m/s approach.\n\n**Passing run (6 of 6):** 71.7% of lines done (confidence range 63.0\u201379.0%) against the control's 58.3%, 30.8% success on the first try against 25.8%, 34 exceptions against 50, and no attempts dropped.\n\nCaveats:\n- **Tries per line got worse:** 5.92 against the control's 3.80. The skill passed only because its done rate was clearly higher. It makes more attempts per line; it does not pick better ones.\n- **This run's control was its weakest:** across my six runs the control finished 58\u201367% of lines. Against a 67% control, a 72% result would not have counted as a clear win, so treat the margin as thin until it is re-run.\n- **The comment at the top of `skill.c` is out of date:** it still describes the earlier crown-centroid, deep-press design. I didn't edit it, so the file stays exactly as tested.\n\nWhat didn't work along the way: crown centroids with a 10 mm press (worse than the net), a stir after every attempt (the cell allows only one per line), and several attempts on the same sack (they aim at positions that a miss has already changed).",
+ "deployed": true,
+ "sha256": "07cade1d070d4c700cfc6a681dc351930512a1ffd09e92bb3bfc88aff6761f6f",
+ "lines": 112,
+ "build_tail": "BUILT\n"
+}

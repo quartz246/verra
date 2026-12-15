@@ -1,0 +1,14 @@
+{
+ "kind": "lean_panel",
+ "program": "lean_panel_v4",
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.9667,
+ "done_lo": 0.9491,
+ "done_hi": 0.9783,
+ "first_try": 0.7783,
+ "tries_per_line": 1.502,
+ "exceptions": 20,
+ "lines_planned_by_skill": 590,
+ "platform": "Linux build of vr_cell, simulated world, motion none, fully automated"
+}

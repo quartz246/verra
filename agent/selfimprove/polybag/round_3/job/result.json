@@ -1,0 +1,13 @@
+{
+ "job": "20261213-130949-polybag",
+ "kind": "polybag",
+ "name": "polybag_v5",
+ "seconds": 352,
+ "gate_runs": 2,
+ "passed": true,
+ "final": "Run 2 of 6 passed.\n\n1. **What the item needed:** Bunched bags grip well with the fingers when the skill finds a narrow section itself; the built-in finger pairs held only about half the time. Grasps clamped to the reach ceiling always missed. Flat bags on the floor give the suction cup only about a 40% chance, so long suction runs on them made the 4\u20136 try lines.\n2. **What the skill does:** `skill.c` puts its own finger grasps ahead of the built-in pairs and never uses one that would be clamped to the ceiling. Up to 3 finger tries, then a stir. If the new frame still has no bunched bag to grip, it stirs again (at most twice more per line, counted in `f->state`) instead of starting a suction run. Suction is the v4 setting, now aimed nearer the middle of the bag.\n3. **Numbers from the passing run:** 100% of lines done vs 99.2% for the control, 1.84 tries per line vs 2.40, first try 71.7% vs 55.8%, exceptions 0 vs 1, no attempts dropped, longest plan 16 ms.\n\nThe control's tries per line moved from 1.96 in run 1 to 2.40 in run 2 on its own, so these totes vary a lot between runs. Part of the margin is likely luck of the draw, but the first-try gain held in both runs. Run 1 (deeper suction press, longer vacuum settle, stricter suction filters, 4 finger tries before the stir) was worse at 2.48 tries per line, so those changes are out. My scratch files are in `tools_tmp/`, including a copy of the run-1 version.",
+ "deployed": true,
+ "sha256": "321b0e9a4a01c839ba01828fb88f7e4811a6b7310aaf1a70631223ca3c7bb510",
+ "lines": 160,
+ "build_tail": "BUILT\n"
+}

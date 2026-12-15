@@ -1,0 +1,98 @@
+{
+ "name": "tl_step0",
+ "kinds": [
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "brake_pad",
+  "small_casting",
+  "wiring_harness",
+  "shaft"
+ ],
+ "programs": {
+  "shaft": "shaft_v6"
+ },
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 1.0,
+ "done_lo": 0.9936,
+ "done_hi": 1.0,
+ "first_try": 0.88,
+ "exceptions": 0,
+ "per_kind": {
+  "shaft": {
+   "lines": 60,
+   "ok": 60,
+   "first": 50,
+   "by_skill": 60,
+   "done": 1.0,
+   "done_lo": 0.9398,
+   "done_hi": 1.0
+  },
+  "bolt_box": {
+   "lines": 90,
+   "ok": 90,
+   "first": 88,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9591,
+   "done_hi": 1.0
+  },
+  "hose_coil": {
+   "lines": 108,
+   "ok": 108,
+   "first": 106,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9657,
+   "done_hi": 1.0
+  },
+  "wiring_harness": {
+   "lines": 54,
+   "ok": 54,
+   "first": 5,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9336,
+   "done_hi": 1.0
+  },
+  "sensor_module": {
+   "lines": 78,
+   "ok": 78,
+   "first": 76,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9531,
+   "done_hi": 1.0
+  },
+  "brake_pad": {
+   "lines": 93,
+   "ok": 93,
+   "first": 92,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9603,
+   "done_hi": 1.0
+  },
+  "small_casting": {
+   "lines": 60,
+   "ok": 60,
+   "first": 54,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9398,
+   "done_hi": 1.0
+  },
+  "bracket": {
+   "lines": 57,
+   "ok": 57,
+   "first": 57,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9369,
+   "done_hi": 1.0
+  }
+ },
+ "platform": "Linux build of vr_cell, simulated world, 3 cells, net chooser, motion none, fully automated"
+}

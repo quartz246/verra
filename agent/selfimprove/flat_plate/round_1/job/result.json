@@ -1,0 +1,13 @@
+{
+ "job": "20261213-140925-flat_plate",
+ "kind": "flat_plate",
+ "name": "flat_plate_v1",
+ "seconds": 171,
+ "gate_runs": 1,
+ "passed": true,
+ "final": "**What the item needed:** each plate adds only about 4 mm of height, which is below the cell's 6 mm edge threshold. On many totes the built-in chooser saw no surface at all, so it nudged and gave up with zero tries. The plates themselves are easy to hold with suction if the cup sits at the centre of a fully exposed plate.\n\n**What `skill.c` does:** it smooths the height map, keeps only the top layer (within 2 mm of the highest point) and puts the suction cup at that region's deepest interior point, nudged to the middle of its ridge, which is the plate's centre. The backup tries are a second top-layer plate, or the same plate pressed harder, and then the built-in's suction candidates; it nudges only if it finds nothing.\n\n**Passing run (gate run 1 of 6):** done 100% [96.9, 100] vs 63.3% for the built-in, first try 96.7%, exceptions 0 vs 44, 0 attempts dropped, worst answer 3.6 ms. Tries per line were 1.03 vs 0.68; the built-in looks lower only because it gave up without trying on its 44 exceptions. It passed on the done rate.",
+ "deployed": true,
+ "sha256": "535b1e9fa84097fac8f81ecf0e912b1d47d74909a0c508b10e4003138f836b16",
+ "lines": 144,
+ "build_tail": "BUILT\n"
+}

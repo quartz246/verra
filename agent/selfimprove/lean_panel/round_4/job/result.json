@@ -1,0 +1,13 @@
+{
+ "job": "20261213-150836-lean_panel",
+ "kind": "lean_panel",
+ "name": "lean_panel_v4",
+ "seconds": 714,
+ "gate_runs": 6,
+ "passed": true,
+ "final": "The sixth and last gate run passed (`VERDICT pass`). `skill.c` is in place.\n\n1. **What the item needed:** the panels' top edges had to be ranked by how wide they look from above. In the field data, grips on wide edges (a steeply leaning panel, or two panels together) missed 10 of 24 times, against 3 of 41 for narrow ones. Suction held only about 3 times in 30, and some of the built-in suction tries were aimed at the tote floor.\n2. **What the skill does:** it starts from v3's centred top-edge finger grips and tries the narrowest edges first. Suction comes after every edge grip, and it never aims at the tote floor or a steep face. The cell only stirs a tote once per line, so after one miss it stirs, then makes at most 4 tries. Very wide edges (up to 75 mm) are kept as last resorts instead of being thrown out. Answers take at most 17.7 ms against the 25 ms budget.\n3. **Passing run:** done 98.3% vs 95.8%, 1.45 tries per line vs 1.88 (23% fewer), first try 77.5% vs 67.5%, 2 exceptions vs 5, no attempts dropped.\n\nThe margin in this run is partly luck. The control's numbers moved a lot between runs (1.63 to 1.88 tries per line, 1 to 6 exceptions). The first-try gain held steady at about 78% vs 70% across runs 4\u20136. Earlier, though, the skill tied or missed the target: run 5 was only 5% fewer tries, with a done rate one point below the control.\n\nThe first run failed because answers took up to 48 ms and the cell unloaded the skill. The second showed that asking for a second stir just ends the line as an exception.",
+ "deployed": true,
+ "sha256": "ffa737d0140697ba7e7cd191c16250dc9a826a173cf25f410416a93db1545f59",
+ "lines": 155,
+ "build_tail": "BUILT\n"
+}

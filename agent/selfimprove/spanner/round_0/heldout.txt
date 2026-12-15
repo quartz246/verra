@@ -1,0 +1,1 @@
+spanner builtin held-out 101,102,103: 600 lines, done 92.0% [89.6, 93.9], first try 59.7%, 1.71 tries/line, 48 exceptions (skill planned 0 lines)

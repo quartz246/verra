@@ -1,0 +1,61 @@
+[
+ {
+  "round": 0,
+  "program": "builtin",
+  "gate": "none",
+  "done": 0.3633,
+  "done_lo": 0.3258,
+  "done_hi": 0.4026,
+  "first_try": 0.355,
+  "tries_per_line": 0.395,
+  "exceptions": 382,
+  "agent_s": 0,
+  "gate_runs": 0,
+  "loc": 0
+ },
+ {
+  "round": 1,
+  "program": "flat_plate_v1",
+  "gate": "pass",
+  "done": 1.0,
+  "done_lo": 0.9936,
+  "done_hi": 1.0,
+  "first_try": 0.9783,
+  "tries_per_line": 1.023,
+  "exceptions": 0,
+  "agent_s": 171,
+  "gate_runs": 1,
+  "loc": 144,
+  "job": "20261213-140925-flat_plate"
+ },
+ {
+  "round": 2,
+  "program": "flat_plate_v1",
+  "gate": "fail",
+  "done": 1.0,
+  "done_lo": 0.9936,
+  "done_hi": 1.0,
+  "first_try": 0.9783,
+  "tries_per_line": 1.023,
+  "exceptions": 0,
+  "agent_s": 100,
+  "gate_runs": 1,
+  "loc": 0,
+  "job": "20261213-141306-flat_plate"
+ },
+ {
+  "round": 3,
+  "program": "flat_plate_v1",
+  "gate": "fail",
+  "done": 1.0,
+  "done_lo": 0.9936,
+  "done_hi": 1.0,
+  "first_try": 0.9783,
+  "tries_per_line": 1.023,
+  "exceptions": 0,
+  "agent_s": 82,
+  "gate_runs": 1,
+  "loc": 0,
+  "job": "20261213-141502-flat_plate"
+ }
+]

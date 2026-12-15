@@ -1,0 +1,1 @@
+polybag polybag_v4 held-out 101,102,103: 600 lines, done 98.7% [97.4, 99.3], first try 57.7%, 2.24 tries/line, 8 exceptions (skill planned 600 lines)

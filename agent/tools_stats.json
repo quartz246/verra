@@ -1,0 +1,252 @@
+{
+ "hours": 5.77,
+ "kinds": {
+  "bracket": {
+   "item": "steel bracket C (shape: bracket)",
+   "order_lines": 446,
+   "picked_pct": 100.0,
+   "first_try_pct": 98.2,
+   "tries_per_line": 1.02,
+   "to_problem_shelf": 0,
+   "picked_with": {
+    "suction": 446
+   },
+   "misses_by_tool_and_cause": {
+    "suction: dropped (random loss)": 7,
+    "suction: cup across an edge, no seal": 1
+   },
+   "programs": {
+    "builtin": 446
+   }
+  },
+  "hose_coil": {
+   "item": "hose coil C (shape: coil)",
+   "order_lines": 533,
+   "picked_pct": 100.0,
+   "first_try_pct": 97.0,
+   "tries_per_line": 1.03,
+   "to_problem_shelf": 0,
+   "picked_with": {
+    "fingers": 533
+   },
+   "misses_by_tool_and_cause": {
+    "fingers: dropped (random loss)": 12,
+    "fingers: item slipped out of the fingers": 3,
+    "fingers: fingers caught two items": 1
+   },
+   "programs": {
+    "builtin": 533
+   }
+  },
+  "wiring_harness": {
+   "item": "wiring harness (bagged) B (shape: pouch)",
+   "order_lines": 560,
+   "picked_pct": 99.8,
+   "first_try_pct": 14.8,
+   "tries_per_line": 3.4,
+   "to_problem_shelf": 1,
+   "picked_with": {
+    "fingers": 365,
+    "suction": 194
+   },
+   "misses_by_tool_and_cause": {
+    "suction: curved surface, no seal": 1267,
+    "fingers: item slipped out of the fingers": 53,
+    "suction: too far from the centre of mass, peeled off": 20,
+    "suction: cup across an edge, no seal": 10,
+    "fingers: dropped (random loss)": 8,
+    "fingers: no room for a finger beside the item": 2
+   },
+   "programs": {
+    "builtin": 560
+   }
+  },
+  "parts_bag": {
+   "item": "bag of loose parts (shape: pouch)",
+   "order_lines": 400,
+   "picked_pct": 63.5,
+   "first_try_pct": 15.2,
+   "tries_per_line": 3.45,
+   "to_problem_shelf": 146,
+   "picked_with": {
+    "fingers": 220,
+    "suction": 34
+   },
+   "misses_by_tool_and_cause": {
+    "fingers: item slipped out of the fingers": 334,
+    "fingers: item twisted out (gripped far from its centre of mass)": 299,
+    "fingers: no room for a finger beside the item": 203,
+    "suction: too far from the centre of mass, peeled off": 179,
+    "fingers: fingers closed on nothing": 38,
+    "suction: curved surface, no seal": 36,
+    "suction: pushed into a taller item": 15,
+    "suction: cup across an edge, no seal": 6
+   },
+   "programs": {
+    "parts_bag_v7": 184,
+    "parts_bag_v8": 113,
+    "parts_bag_v6": 38
+   }
+  },
+  "brake_pad": {
+   "item": "brake pad B (shape: box)",
+   "order_lines": 357,
+   "picked_pct": 100.0,
+   "first_try_pct": 97.8,
+   "tries_per_line": 1.02,
+   "to_problem_shelf": 0,
+   "picked_with": {
+    "suction": 357
+   },
+   "misses_by_tool_and_cause": {
+    "suction: dropped (random loss)": 6,
+    "suction: cup across an edge, no seal": 2
+   },
+   "programs": {
+    "builtin": 357
+   }
+  },
+  "lean_panel": {
+   "item": "sheet panel C (shape: plate)",
+   "order_lines": 471,
+   "picked_pct": 93.8,
+   "first_try_pct": 49.9,
+   "tries_per_line": 2.49,
+   "to_problem_shelf": 29,
+   "picked_with": {
+    "fingers": 334,
+    "suction": 108
+   },
+   "misses_by_tool_and_cause": {
+    "suction: too far from the centre of mass, peeled off": 445,
+    "suction: the sheet panel stands on its edge against the tote wall; no flat face to hold": 127,
+    "fingers: fingers caught two items": 116,
+    "fingers: the sheet panel stands on its edge against the tote wall; no flat face to hold": 23,
+    "suction: cup across an edge, no seal": 6,
+    "fingers: item twisted out (gripped far from its centre of mass)": 5,
+    "fingers: dropped (random loss)": 5,
+    "suction: surface too steep for the cup": 3
+   },
+   "programs": {
+    "lean_panel_v11": 241,
+    "builtin": 230
+   }
+  },
+  "spanner": {
+   "item": "open-end spanner (shape: tool)",
+   "order_lines": 454,
+   "picked_pct": 95.8,
+   "first_try_pct": 67.4,
+   "tries_per_line": 1.5,
+   "to_problem_shelf": 19,
+   "picked_with": {
+    "fingers": 435
+   },
+   "misses_by_tool_and_cause": {
+    "suction: cup across an edge, no seal": 109,
+    "fingers: item twisted out (gripped far from its centre of mass)": 60,
+    "fingers: fingers caught two items": 32,
+    "fingers: item slipped out of the fingers": 29,
+    "fingers: no room for a finger beside the item": 9,
+    "fingers: dropped (random loss)": 7,
+    "suction: pushed into a taller item": 1
+   },
+   "programs": {
+    "builtin": 454
+   }
+  },
+  "bolt_box": {
+   "item": "bolt box C (shape: box)",
+   "order_lines": 438,
+   "picked_pct": 100.0,
+   "first_try_pct": 97.7,
+   "tries_per_line": 1.03,
+   "to_problem_shelf": 0,
+   "picked_with": {
+    "suction": 431,
+    "fingers": 7
+   },
+   "misses_by_tool_and_cause": {
+    "suction: dropped (random loss)": 7,
+    "suction: too far from the centre of mass, peeled off": 3,
+    "suction: surface too steep for the cup": 2,
+    "fingers: fingers caught two items": 1
+   },
+   "programs": {
+    "builtin": 438
+   }
+  },
+  "sensor_module": {
+   "item": "sensor module C (shape: box)",
+   "order_lines": 436,
+   "picked_pct": 100.0,
+   "first_try_pct": 97.0,
+   "tries_per_line": 1.04,
+   "to_problem_shelf": 0,
+   "picked_with": {
+    "suction": 421,
+    "fingers": 15
+   },
+   "misses_by_tool_and_cause": {
+    "suction: dropped (random loss)": 5,
+    "suction: cup across an edge, no seal": 4,
+    "suction: surface too steep for the cup": 3,
+    "fingers: no room for a finger beside the item": 1,
+    "fingers: fingers caught two items": 1,
+    "suction: pushed into a taller item": 1,
+    "fingers: fingers closed on nothing": 1
+   },
+   "programs": {
+    "builtin": 436
+   }
+  },
+  "small_casting": {
+   "item": "small casting B (shape: casting)",
+   "order_lines": 514,
+   "picked_pct": 100.0,
+   "first_try_pct": 95.9,
+   "tries_per_line": 1.05,
+   "to_problem_shelf": 0,
+   "picked_with": {
+    "suction": 435,
+    "fingers": 79
+   },
+   "misses_by_tool_and_cause": {
+    "suction: cup across an edge, no seal": 12,
+    "suction: dropped (random loss)": 6,
+    "fingers: dropped (random loss)": 3,
+    "fingers: item slipped out of the fingers": 2,
+    "suction: surface too steep for the cup": 1
+   },
+   "programs": {
+    "builtin": 514
+   }
+  },
+  "shaft": {
+   "item": "gear shaft (shape: cyl)",
+   "order_lines": 443,
+   "picked_pct": 94.4,
+   "first_try_pct": 54.2,
+   "tries_per_line": 1.88,
+   "to_problem_shelf": 25,
+   "picked_with": {
+    "fingers": 418
+   },
+   "misses_by_tool_and_cause": {
+    "fingers: item twisted out (gripped far from its centre of mass)": 242,
+    "suction: curved surface, no seal": 122,
+    "suction: cup across an edge, no seal": 26,
+    "fingers: dropped (random loss)": 9,
+    "fingers: item slipped out of the fingers": 6,
+    "fingers: no room for a finger beside the item": 4,
+    "suction: pushed into a taller item": 2,
+    "fingers: fingers caught two items": 1
+   },
+   "programs": {
+    "shaft_v9": 316,
+    "builtin": 111,
+    "shaft_v8": 16
+   }
+  }
+ }
+}

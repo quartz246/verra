@@ -1,0 +1,13 @@
+{
+ "job": "20261213-124851-shaft",
+ "kind": "shaft",
+ "name": "shaft_v6",
+ "seconds": 166,
+ "gate_runs": 1,
+ "passed": true,
+ "final": "The skill passed on the first gate run (1 of 6 used).\n\n1. **What the item needed:** fingers, not suction. An 18 mm cup can't seal on a 44 mm round bar; in the field data suction held 0 times in 63 tries. A 0.95 kg, 250 mm shaft also has to be gripped across its width near the middle of its length, or it twists out of the fingers.\n2. **What `skill.c` does:** it finds each shaft in the height map. The direction where the shaft is narrowest gives the closing direction, and walking along the shaft (stepping over any shaft crossing on top) finds both ends. It grips at the midpoint between the ends with the fingertips just below the shaft's widest point, after checking both fingers have room to go down. It moves the grip up to \u00b145 mm along the shaft if they don't, tries the highest shafts first, and gives up to 4 attempts on different shafts. If it finds nothing, it stirs the tote first.\n3. **Passing run:** done 100% vs 85.8% for the built-in chooser, first-try success 92.5% vs 12.5%, 1.11 tries per line vs 3.14, 0 exceptions vs 17, 0 attempts dropped by the cell, slowest plan 6.4 ms (limit 50 ms), 120 lines each.",
+ "deployed": true,
+ "sha256": "0a5c2e2631c32af524a48bc1ef3ab8f3519e8bf3f846523a45e539e301e5be84",
+ "lines": 139,
+ "build_tail": "BUILT\n"
+}

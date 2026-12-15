@@ -1,0 +1,13 @@
+{
+ "job": "20261213-131718-polybag",
+ "kind": "polybag",
+ "name": "polybag_v6",
+ "seconds": 801,
+ "gate_runs": 5,
+ "passed": true,
+ "final": "`VERDICT pass` on gate run 5 of 6; the final skill is in `skill.c`.\n\n**What the item needed:** Fingers hold these bags about 90% of the time and suction about 25%, so the more lines that can be picked with fingers, the fewer tries. v5's finger scan missed bags lying on top of other bags.\n\n**What the skill does:** It keeps v5's structure: same stir budget, and 3 finger tries, 2 suction tries and 1 built-in try after a nudge. When the main scan finds fewer than 2 grasps, it runs a second, coarser finger scan that looks for a 12 mm height drop. Those grasps rank below the main scan's but above suction. Suction tries are kept a bag-length apart, so a bag that won't seal isn't tried again and again, and the vacuum settles for the full 1.5 s.\n\n**Passing run:** 99.2% done vs 98.3%, 1.73 vs 2.13 tries per line (19% fewer), 73% vs 66% picked on the first try, 1 exception vs 2, no attempts dropped, slowest answer 24 ms.\n\nThe failed runs taught three things:\n- Run 1: asking for more stirs per line than v5 ended 41 lines as exceptions.\n- Runs 2\u20133: stirring after missed finger tries, or making suction pickier, didn't help.\n- Run 4: taking out v5's built-in safety-net try cost finished lines.\n\nExpect noise: the control alone scored anywhere from 1.70 to 2.28 tries per line across runs.",
+ "deployed": true,
+ "sha256": "ae0eaabca269b40e370281e7fd11b4804ac282d71f600097f519d8a06f59587a",
+ "lines": 164,
+ "build_tail": "BUILT\n"
+}

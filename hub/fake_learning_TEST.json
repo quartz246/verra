@@ -1,0 +1,371 @@
+{
+ "fake": true,
+ "note": "TEST DATA - NOT A RESULT",
+ "generations": [
+  {
+   "gen": 0,
+   "lines": {
+    "mean": 2900,
+    "ci95": [
+     2840,
+     2960
+    ]
+   },
+   "shelf": {
+    "mean": 48.0,
+    "ci95": [
+     38.4,
+     57.6
+    ]
+   },
+   "shelf_by_kind": {
+    "lean_panel": {
+     "mean": 12.0,
+     "ci95": [
+      9.6,
+      16.0
+     ]
+    },
+    "parts_bag": {
+     "mean": 12.0,
+     "ci95": [
+      9.6,
+      16.0
+     ]
+    },
+    "hose_coil": {
+     "mean": 12.0,
+     "ci95": [
+      9.6,
+      16.0
+     ]
+    },
+    "wiring_harness": {
+     "mean": 12.0,
+     "ci95": [
+      9.6,
+      16.0
+     ]
+    }
+   },
+   "kept": [],
+   "dropped": [],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "hours": 8
+  },
+  {
+   "gen": 1,
+   "lines": {
+    "mean": 2953,
+    "ci95": [
+     2893,
+     3013
+    ]
+   },
+   "shelf": {
+    "mean": 32.4,
+    "ci95": [
+     25.9,
+     38.9
+    ]
+   },
+   "shelf_by_kind": {
+    "lean_panel": {
+     "mean": 8.1,
+     "ci95": [
+      6.5,
+      10.8
+     ]
+    },
+    "parts_bag": {
+     "mean": 8.1,
+     "ci95": [
+      6.5,
+      10.8
+     ]
+    },
+    "hose_coil": {
+     "mean": 8.1,
+     "ci95": [
+      6.5,
+      10.8
+     ]
+    },
+    "wiring_harness": {
+     "mean": 8.1,
+     "ci95": [
+      6.5,
+      10.8
+     ]
+    }
+   },
+   "kept": [
+    {
+     "type": "program",
+     "kind": "lean_panel",
+     "name": "lean_panel_v5",
+     "why": "TEST"
+    }
+   ],
+   "dropped": [],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "hours": 8
+  },
+  {
+   "gen": 2,
+   "lines": {
+    "mean": 3009,
+    "ci95": [
+     2949,
+     3069
+    ]
+   },
+   "shelf": {
+    "mean": 22.8,
+    "ci95": [
+     18.3,
+     27.4
+    ]
+   },
+   "shelf_by_kind": {
+    "lean_panel": {
+     "mean": 5.7,
+     "ci95": [
+      4.6,
+      7.6
+     ]
+    },
+    "parts_bag": {
+     "mean": 5.7,
+     "ci95": [
+      4.6,
+      7.6
+     ]
+    },
+    "hose_coil": {
+     "mean": 5.7,
+     "ci95": [
+      4.6,
+      7.6
+     ]
+    },
+    "wiring_harness": {
+     "mean": 5.7,
+     "ci95": [
+      4.6,
+      7.6
+     ]
+    }
+   },
+   "kept": [
+    {
+     "type": "setting",
+     "kind": "parts_bag",
+     "name": "dwell_ms=600",
+     "why": "TEST"
+    }
+   ],
+   "dropped": [
+    {
+     "type": "program",
+     "kind": "hose_coil",
+     "name": "hose_coil_v2",
+     "why": "TEST"
+    }
+   ],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "hours": 8
+  },
+  {
+   "gen": 3,
+   "lines": {
+    "mean": 3033,
+    "ci95": [
+     2973,
+     3093
+    ]
+   },
+   "shelf": {
+    "mean": 17.4,
+    "ci95": [
+     14.0,
+     20.9
+    ]
+   },
+   "shelf_by_kind": {
+    "lean_panel": {
+     "mean": 4.4,
+     "ci95": [
+      3.5,
+      5.8
+     ]
+    },
+    "parts_bag": {
+     "mean": 4.4,
+     "ci95": [
+      3.5,
+      5.8
+     ]
+    },
+    "hose_coil": {
+     "mean": 4.4,
+     "ci95": [
+      3.5,
+      5.8
+     ]
+    },
+    "wiring_harness": {
+     "mean": 4.4,
+     "ci95": [
+      3.5,
+      5.8
+     ]
+    }
+   },
+   "kept": [
+    {
+     "type": "net",
+     "kind": "*",
+     "name": "grasp_net_g3",
+     "why": "TEST"
+    }
+   ],
+   "dropped": [],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "hours": 8
+  },
+  {
+   "gen": 4,
+   "lines": {
+    "mean": 3103,
+    "ci95": [
+     3043,
+     3163
+    ]
+   },
+   "shelf": {
+    "mean": 10.9,
+    "ci95": [
+     8.7,
+     13.0
+    ]
+   },
+   "shelf_by_kind": {
+    "lean_panel": {
+     "mean": 2.7,
+     "ci95": [
+      2.2,
+      3.6
+     ]
+    },
+    "parts_bag": {
+     "mean": 2.7,
+     "ci95": [
+      2.2,
+      3.6
+     ]
+    },
+    "hose_coil": {
+     "mean": 2.7,
+     "ci95": [
+      2.2,
+      3.6
+     ]
+    },
+    "wiring_harness": {
+     "mean": 2.7,
+     "ci95": [
+      2.2,
+      3.6
+     ]
+    }
+   },
+   "kept": [
+    {
+     "type": "program",
+     "kind": "parts_bag",
+     "name": "parts_bag_v4",
+     "why": "TEST"
+    }
+   ],
+   "dropped": [],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "hours": 8
+  },
+  {
+   "gen": 5,
+   "lines": {
+    "mean": 3137,
+    "ci95": [
+     3077,
+     3197
+    ]
+   },
+   "shelf": {
+    "mean": 7.4,
+    "ci95": [
+     5.9,
+     8.9
+    ]
+   },
+   "shelf_by_kind": {
+    "lean_panel": {
+     "mean": 1.8,
+     "ci95": [
+      1.5,
+      2.5
+     ]
+    },
+    "parts_bag": {
+     "mean": 1.8,
+     "ci95": [
+      1.5,
+      2.5
+     ]
+    },
+    "hose_coil": {
+     "mean": 1.8,
+     "ci95": [
+      1.5,
+      2.5
+     ]
+    },
+    "wiring_harness": {
+     "mean": 1.8,
+     "ci95": [
+      1.5,
+      2.5
+     ]
+    }
+   },
+   "kept": [],
+   "dropped": [],
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "hours": 8
+  }
+ ]
+}

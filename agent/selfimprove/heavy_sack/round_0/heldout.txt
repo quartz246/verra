@@ -1,0 +1,1 @@
+heavy_sack builtin held-out 101,102,103: 600 lines, done 49.0% [45.0, 53.0], first try 20.5%, 4.14 tries/line, 306 exceptions (skill planned 0 lines)

@@ -1,0 +1,13 @@
+{
+ "job": "20261213-124924-polybag",
+ "kind": "polybag",
+ "name": "polybag_v3",
+ "seconds": 262,
+ "gate_runs": 2,
+ "passed": true,
+ "final": "**What the item needed:** Suction rarely seals on the wrinkled, porous film (in the field data it held 50 of 146 tries, 34%), while fingers held 7 of 10 (70%). The built-in only switches to fingers as a late fallback.\n\n**What `skill.c` does:** It tries fingers first, closing across a narrow, bunched section of a high bag, centred along the jaw, with the space for both fingers checked. Next it tries suction, but only on flat, smooth spots far from a patch edge, with a long dwell and some press. It fills any remaining slots with the built-in's own candidates, never returns 0, and stirs the tote when nothing fits.\n\n**Passing run (gate run 2 of 6):** done 99.2% vs 95.0%, tries per line 2.27 vs 2.44, exceptions 1 vs 6, first try 53% vs 39%, no attempts dropped, slowest answer 19 ms. It passed on the done-rate test, by a thin margin (its lower bound was 95.4% against 95.0%), not on the 10%-fewer-tries test. Run 1 had 1.86 tries per line but finished only 92% of lines, so adding the safety net traded some tries for reliability.",
+ "deployed": true,
+ "sha256": "203d33db7d2b6e08303db04bd07c9e50de9de8fa1ea5d21f36f45338e1380426",
+ "lines": 146,
+ "build_tail": "BUILT\n"
+}

@@ -1,0 +1,101 @@
+/* heavy_sack_v1 - sack of grit: 220 x 150 x <=70 mm, porous woven, 1.6 kg, lying flat and overlapping.
+ * Fingers cannot span a 150 mm sack (max open 110 mm), so suction only. A 1.6 kg load peels off the cup unless
+ * the cup sits close to the centre of mass, and the porous weave leaks unless the cup is pressed in and given
+ * time to settle. So: segment each sack's crown in the height map (flood fill from the highest free point),
+ * put the cup at the crown centroid (refined to the flattest spot within ~12 mm), press deep, dwell long.
+ */
+#include "verra_skill.h"
+#include <math.h>
+#include <string.h>
+
+#define MAXP 49152
+
+static void put(const vr_frame_t *f, vr_plan_t *out, float x, float y)
+{
+    float m = VS_CUP_R + 0.004f;
+    x = fminf(fmaxf(x, f->tx0 + m), f->tx1 - m);
+    y = fminf(fmaxf(y, f->ty0 + m), f->ty1 - m);
+    float z = fminf(fmaxf(vs_cup_z(f, x, y), f->zfloor), f->zfloor + 0.29f);
+    vr_attempt_t *a = &out->a[out->n++];
+    memset(a, 0, sizeof *a);
+    a->tool = VS_SUCTION; a->nudge_first = 0; a->dwell_ms = 1200;
+    a->x = x; a->y = y; a->z = z; a->yaw = 0; a->open = 0;
+    a->approach_speed = 0.12f; a->press_mm = 10.0f;
+}
+
+int skill_plan(const vr_frame_t *f, const vr_cand_t *c, int n, vr_plan_t *out)
+{
+    uint8_t lab[MAXP]; uint16_t q[MAXP];
+    float sx[4], sy[4], cxs[4], cys[4]; int ns = 0;
+    int s = 1; while ((f->w / s) * (f->h / s) > MAXP) s++;
+    int W = f->w / s, H = f->h / s; float r = f->res * s;
+    out->n = 0;
+    memset(lab, 0, (size_t)(W * H));
+    for (int j = 0; j < H; j++) for (int i = 0; i < W; i++) {          /* block floor, walls, NaN */
+        float x = f->x0 + (i * s + 0.5f) * f->res, y = f->y0 + (j * s + 0.5f) * f->res;
+        float z = f->z[(j * s) * f->w + i * s];
+        if (!(z == z) || z < f->zfloor + 0.010f || x < f->tx0 + 0.015f || x > f->tx1 - 0.015f ||
+            y < f->ty0 + 0.015f || y > f->ty1 - 0.015f) lab[j * W + i] = 255;
+    }
+    for (int k = 0; k < 8 && ns < 4; k++) {
+        int bi = -1; float bz = -1e9f;
+        for (int p = 0; p < W * H; p++) {
+            if (lab[p]) continue;
+            float z = f->z[(p / W) * s * f->w + (p % W) * s];
+            if (z <= bz) continue;
+            float x = f->x0 + ((p % W) * s + 0.5f) * f->res, y = f->y0 + ((p / W) * s + 0.5f) * f->res;
+            int near = 0;
+            for (int t = 0; t < ns; t++) if (hypotf(x - cxs[t], y - cys[t]) < 0.07f) near = 1;
+            if (near) { lab[p] = 254; continue; }
+            bz = z; bi = p;
+        }
+        if (bi < 0) break;
+        int qh = 0, qt = 0; double ax = 0, ay = 0; int cnt = 0;
+        q[qt++] = (uint16_t)bi; lab[bi] = (uint8_t)(k + 1);
+        while (qh < qt) {
+            int p = q[qh++], i = p % W, j = p / W;
+            float z = f->z[j * s * f->w + i * s];
+            ax += i; ay += j; cnt++;
+            const int di[4] = {1, -1, 0, 0}, dj[4] = {0, 0, 1, -1};
+            for (int d = 0; d < 4; d++) {
+                int ii = i + di[d], jj = j + dj[d];
+                if (ii < 0 || jj < 0 || ii >= W || jj >= H) continue;
+                int pp = jj * W + ii; if (lab[pp]) continue;
+                float zz = f->z[jj * s * f->w + ii * s];
+                if (fabsf(zz - z) > 0.005f * s || zz < bz - 0.015f) continue;
+                lab[pp] = (uint8_t)(k + 1); q[qt++] = (uint16_t)pp;
+            }
+        }
+        if (cnt * r * r < 0.0015f) continue;                           /* a corner peeking out: skip */
+        float cx = f->x0 + ((float)(ax / cnt) * s + 0.5f) * f->res;
+        float cy = f->y0 + ((float)(ay / cnt) * s + 0.5f) * f->res;
+        float best = 1e9f, px = cx, py = cy;                          /* flattest spot near the centroid */
+        for (int dj = -4; dj <= 4; dj++) for (int di = -4; di <= 4; di++) {
+            float x = cx + di * 0.003f, y = cy + dj * 0.003f;
+            int ii = (int)((x - f->x0) / r), jj = (int)((y - f->y0) / r);
+            if (ii < 0 || jj < 0 || ii >= W || jj >= H || lab[jj * W + ii] != k + 1) continue;
+            float sc = vs_slope_deg(f, x, y) / 15.f + vs_rough_mm(f, x, y) / 3.f + hypotf(x - cx, y - cy) / 0.012f;
+            if (sc < best) { best = sc; px = x; py = y; }
+        }
+        cxs[ns] = cx; cys[ns] = cy; sx[ns] = px; sy[ns] = py; ns++;
+    }
+    for (int t = 0; t < ns && out->n < 3; t++) put(f, out, sx[t], sy[t]);
+    int used[VS_MAX_CANDS] = {0};                                     /* then the net's best, spread out */
+    while (out->n < 5) {
+        int bi = -1; float bs = -1e9f;
+        for (int i = 0; i < n && i < VS_MAX_CANDS; i++) {
+            if (used[i] || c[i].tool != VS_SUCTION) continue;
+            int near = 0;
+            for (int t = 0; t < out->n; t++) if (hypotf(out->a[t].x - c[i].x, out->a[t].y - c[i].y) < 0.03f) near = 1;
+            if (!near && c[i].score > bs) { bs = c[i].score; bi = i; }
+        }
+        if (bi < 0) break;
+        used[bi] = 1; put(f, out, c[bi].x, c[bi].y);
+    }
+    if (out->n == 0) {                                                 /* nothing at all: highest point */
+        float x, y, z; vs_highest(f, &x, &y, &z); put(f, out, x, y);
+    }
+    const char *m = "suction at sack crown centroid, deep press";
+    for (int i = 0; m[i] && i < 63; i++) { out->note[i] = m[i]; out->note[i + 1] = 0; }
+    return out->n;
+}

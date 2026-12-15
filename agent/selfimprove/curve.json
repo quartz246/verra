@@ -1,0 +1,840 @@
+{
+ "kinds": [
+  {
+   "kind": "shaft",
+   "ceiling": {
+    "best": 0.98,
+    "suction": 0.0,
+    "fingers": 0.98,
+    "tool": "fingers"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.8683,
+     "done_lo": 0.8389,
+     "done_hi": 0.8931,
+     "first_try": 0.255,
+     "tries_per_line": 2.85,
+     "exceptions": 79,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "shaft_v6",
+     "gate": "pass",
+     "done": 0.995,
+     "done_lo": 0.9854,
+     "done_hi": 0.9983,
+     "first_try": 0.9,
+     "tries_per_line": 1.145,
+     "exceptions": 3,
+     "agent_s": 166,
+     "gate_runs": 1,
+     "loc": 139
+    },
+    {
+     "round": 2,
+     "program": "shaft_v6",
+     "gate": "fail",
+     "done": 0.995,
+     "done_lo": 0.9854,
+     "done_hi": 0.9983,
+     "first_try": 0.9,
+     "tries_per_line": 1.145,
+     "exceptions": 3,
+     "agent_s": 385,
+     "gate_runs": 5,
+     "loc": 0
+    },
+    {
+     "round": 3,
+     "program": "shaft_v6",
+     "gate": "none",
+     "done": 0.995,
+     "done_lo": 0.9854,
+     "done_hi": 0.9983,
+     "first_try": 0.9,
+     "tries_per_line": 1.145,
+     "exceptions": 3,
+     "agent_s": 36,
+     "gate_runs": 0,
+     "loc": 0
+    }
+   ]
+  },
+  {
+   "kind": "polybag",
+   "ceiling": {
+    "best": 0.63,
+    "suction": 0.63,
+    "fingers": null,
+    "tool": "suction"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.92,
+     "done_lo": 0.8955,
+     "done_hi": 0.9391,
+     "first_try": 0.365,
+     "tries_per_line": 2.497,
+     "exceptions": 48,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "polybag_v3",
+     "gate": "pass",
+     "done": 0.9867,
+     "done_lo": 0.9739,
+     "done_hi": 0.9932,
+     "first_try": 0.4967,
+     "tries_per_line": 2.442,
+     "exceptions": 8,
+     "agent_s": 262,
+     "gate_runs": 2,
+     "loc": 146
+    },
+    {
+     "round": 2,
+     "program": "polybag_v4",
+     "gate": "pass",
+     "done": 0.9867,
+     "done_lo": 0.9739,
+     "done_hi": 0.9932,
+     "first_try": 0.5767,
+     "tries_per_line": 2.237,
+     "exceptions": 8,
+     "agent_s": 784,
+     "gate_runs": 6,
+     "loc": 146
+    },
+    {
+     "round": 3,
+     "program": "polybag_v5",
+     "gate": "pass",
+     "done": 0.9783,
+     "done_lo": 0.9633,
+     "done_hi": 0.9873,
+     "first_try": 0.5867,
+     "tries_per_line": 2.318,
+     "exceptions": 13,
+     "agent_s": 352,
+     "gate_runs": 2,
+     "loc": 160
+    },
+    {
+     "round": 4,
+     "program": "polybag_v6",
+     "gate": "pass",
+     "done": 0.98,
+     "done_lo": 0.9654,
+     "done_hi": 0.9885,
+     "first_try": 0.675,
+     "tries_per_line": 2.013,
+     "exceptions": 12,
+     "agent_s": 801,
+     "gate_runs": 5,
+     "loc": 164
+    },
+    {
+     "round": 5,
+     "program": "polybag_v6",
+     "gate": "fail",
+     "done": 0.98,
+     "done_lo": 0.9654,
+     "done_hi": 0.9885,
+     "first_try": 0.675,
+     "tries_per_line": 2.013,
+     "exceptions": 12,
+     "agent_s": 732,
+     "gate_runs": 6,
+     "loc": 0
+    },
+    {
+     "round": 6,
+     "program": "polybag_v6",
+     "gate": "fail",
+     "done": 0.98,
+     "done_lo": 0.9654,
+     "done_hi": 0.9885,
+     "first_try": 0.675,
+     "tries_per_line": 2.013,
+     "exceptions": 12,
+     "agent_s": 940,
+     "gate_runs": 6,
+     "loc": 0
+    }
+   ]
+  },
+  {
+   "kind": "tin_lying",
+   "ceiling": {
+    "best": 0.95,
+    "suction": 0.95,
+    "fingers": null,
+    "tool": "suction"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.9867,
+     "done_lo": 0.9739,
+     "done_hi": 0.9932,
+     "first_try": 0.6567,
+     "tries_per_line": 1.617,
+     "exceptions": 8,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "builtin",
+     "gate": "fail",
+     "done": 0.9867,
+     "done_lo": 0.9739,
+     "done_hi": 0.9932,
+     "first_try": 0.6567,
+     "tries_per_line": 1.617,
+     "exceptions": 8,
+     "agent_s": 552,
+     "gate_runs": 6,
+     "loc": 0
+    },
+    {
+     "round": 2,
+     "program": "builtin",
+     "gate": "fail",
+     "done": 0.9867,
+     "done_lo": 0.9739,
+     "done_hi": 0.9932,
+     "first_try": 0.6567,
+     "tries_per_line": 1.617,
+     "exceptions": 8,
+     "agent_s": 488,
+     "gate_runs": 6,
+     "loc": 0
+    }
+   ]
+  },
+  {
+   "kind": "heavy_sack",
+   "ceiling": {
+    "best": 0.78,
+    "suction": 0.78,
+    "fingers": null,
+    "tool": "suction"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.49,
+     "done_lo": 0.4502,
+     "done_hi": 0.5299,
+     "first_try": 0.205,
+     "tries_per_line": 4.138,
+     "exceptions": 306,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.49,
+     "done_lo": 0.4502,
+     "done_hi": 0.5299,
+     "first_try": 0.205,
+     "tries_per_line": 4.138,
+     "exceptions": 306,
+     "agent_s": 89,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 2,
+     "program": "heavy_sack_v1",
+     "gate": "pass",
+     "done": 0.5833,
+     "done_lo": 0.5435,
+     "done_hi": 0.6221,
+     "first_try": 0.2133,
+     "tries_per_line": 7.34,
+     "exceptions": 250,
+     "agent_s": 591,
+     "gate_runs": 6,
+     "loc": 112
+    },
+    {
+     "round": 3,
+     "program": "heavy_sack_v1",
+     "gate": "fail",
+     "done": 0.5833,
+     "done_lo": 0.5435,
+     "done_hi": 0.6221,
+     "first_try": 0.2133,
+     "tries_per_line": 7.34,
+     "exceptions": 250,
+     "agent_s": 725,
+     "gate_runs": 6,
+     "loc": 0
+    },
+    {
+     "round": 4,
+     "program": "heavy_sack_v2",
+     "gate": "pass",
+     "done": 0.565,
+     "done_lo": 0.525,
+     "done_hi": 0.6041,
+     "first_try": 0.2117,
+     "tries_per_line": 7.362,
+     "exceptions": 261,
+     "agent_s": 329,
+     "gate_runs": 4,
+     "loc": 124
+    }
+   ]
+  },
+  {
+   "kind": "parts_bag",
+   "ceiling": {
+    "best": 0.78,
+    "suction": 0.78,
+    "fingers": null,
+    "tool": "suction"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.3067,
+     "done_lo": 0.2711,
+     "done_hi": 0.3447,
+     "first_try": 0.0433,
+     "tries_per_line": 4.932,
+     "exceptions": 416,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "builtin",
+     "gate": "fail",
+     "done": 0.3067,
+     "done_lo": 0.2711,
+     "done_hi": 0.3447,
+     "first_try": 0.0433,
+     "tries_per_line": 4.932,
+     "exceptions": 416,
+     "agent_s": 912,
+     "gate_runs": 6,
+     "loc": 0
+    },
+    {
+     "round": 2,
+     "program": "parts_bag_v1",
+     "gate": "pass",
+     "done": 0.46,
+     "done_lo": 0.4205,
+     "done_hi": 0.5,
+     "first_try": 0.1083,
+     "tries_per_line": 8.757,
+     "exceptions": 324,
+     "agent_s": 250,
+     "gate_runs": 2,
+     "loc": 124
+    },
+    {
+     "round": 3,
+     "program": "parts_bag_v2",
+     "gate": "pass",
+     "done": 0.66,
+     "done_lo": 0.6212,
+     "done_hi": 0.6968,
+     "first_try": 0.3567,
+     "tries_per_line": 6.162,
+     "exceptions": 204,
+     "agent_s": 168,
+     "gate_runs": 1,
+     "loc": 125
+    },
+    {
+     "round": 4,
+     "program": "parts_bag_v3",
+     "gate": "pass",
+     "done": 0.655,
+     "done_lo": 0.6161,
+     "done_hi": 0.6919,
+     "first_try": 0.3783,
+     "tries_per_line": 3.925,
+     "exceptions": 207,
+     "agent_s": 269,
+     "gate_runs": 1,
+     "loc": 147
+    }
+   ]
+  },
+  {
+   "kind": "flat_plate",
+   "ceiling": {
+    "best": 0.98,
+    "suction": 0.98,
+    "fingers": null,
+    "tool": "suction"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.3633,
+     "done_lo": 0.3258,
+     "done_hi": 0.4026,
+     "first_try": 0.355,
+     "tries_per_line": 0.395,
+     "exceptions": 382,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "flat_plate_v1",
+     "gate": "pass",
+     "done": 1.0,
+     "done_lo": 0.9936,
+     "done_hi": 1.0,
+     "first_try": 0.9783,
+     "tries_per_line": 1.023,
+     "exceptions": 0,
+     "agent_s": 171,
+     "gate_runs": 1,
+     "loc": 144
+    },
+    {
+     "round": 2,
+     "program": "flat_plate_v1",
+     "gate": "fail",
+     "done": 1.0,
+     "done_lo": 0.9936,
+     "done_hi": 1.0,
+     "first_try": 0.9783,
+     "tries_per_line": 1.023,
+     "exceptions": 0,
+     "agent_s": 100,
+     "gate_runs": 1,
+     "loc": 0
+    },
+    {
+     "round": 3,
+     "program": "flat_plate_v1",
+     "gate": "fail",
+     "done": 1.0,
+     "done_lo": 0.9936,
+     "done_hi": 1.0,
+     "first_try": 0.9783,
+     "tries_per_line": 1.023,
+     "exceptions": 0,
+     "agent_s": 82,
+     "gate_runs": 1,
+     "loc": 0
+    }
+   ]
+  },
+  {
+   "kind": "spanner",
+   "ceiling": {
+    "best": 0.98,
+    "suction": 0.0,
+    "fingers": 0.98,
+    "tool": "fingers"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.92,
+     "done_lo": 0.8955,
+     "done_hi": 0.9391,
+     "first_try": 0.5967,
+     "tries_per_line": 1.712,
+     "exceptions": 48,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "spanner_v1",
+     "gate": "pass",
+     "done": 0.9817,
+     "done_lo": 0.9675,
+     "done_hi": 0.9897,
+     "first_try": 0.085,
+     "tries_per_line": 3.6,
+     "exceptions": 11,
+     "agent_s": 238,
+     "gate_runs": 2,
+     "loc": 116
+    },
+    {
+     "round": 2,
+     "program": "spanner_v2",
+     "gate": "pass",
+     "done": 0.9917,
+     "done_lo": 0.9806,
+     "done_hi": 0.9964,
+     "first_try": 0.4317,
+     "tries_per_line": 3.062,
+     "exceptions": 5,
+     "agent_s": 582,
+     "gate_runs": 4,
+     "loc": 138
+    },
+    {
+     "round": 3,
+     "program": "spanner_v3",
+     "gate": "pass",
+     "done": 0.995,
+     "done_lo": 0.9854,
+     "done_hi": 0.9983,
+     "first_try": 0.645,
+     "tries_per_line": 2.025,
+     "exceptions": 3,
+     "agent_s": 571,
+     "gate_runs": 4,
+     "loc": 139
+    },
+    {
+     "round": 4,
+     "program": "spanner_v3",
+     "gate": "fail",
+     "done": 0.995,
+     "done_lo": 0.9854,
+     "done_hi": 0.9983,
+     "first_try": 0.645,
+     "tries_per_line": 2.025,
+     "exceptions": 3,
+     "agent_s": 703,
+     "gate_runs": 6,
+     "loc": 0
+    }
+   ]
+  },
+  {
+   "kind": "lean_panel",
+   "ceiling": {
+    "best": 0.74,
+    "suction": 0.09,
+    "fingers": 0.74,
+    "tool": "fingers"
+   },
+   "rounds": [
+    {
+     "round": 0,
+     "program": "builtin",
+     "gate": "none",
+     "done": 0.9267,
+     "done_lo": 0.903,
+     "done_hi": 0.9449,
+     "first_try": 0.3933,
+     "tries_per_line": 2.74,
+     "exceptions": 44,
+     "agent_s": 0,
+     "gate_runs": 0,
+     "loc": 0
+    },
+    {
+     "round": 1,
+     "program": "lean_panel_v1",
+     "gate": "pass",
+     "done": 0.96,
+     "done_lo": 0.9412,
+     "done_hi": 0.973,
+     "first_try": 0.6317,
+     "tries_per_line": 2.233,
+     "exceptions": 24,
+     "agent_s": 403,
+     "gate_runs": 3,
+     "loc": 152
+    },
+    {
+     "round": 2,
+     "program": "lean_panel_v2",
+     "gate": "pass",
+     "done": 0.9717,
+     "done_lo": 0.9551,
+     "done_hi": 0.9822,
+     "first_try": 0.7083,
+     "tries_per_line": 1.857,
+     "exceptions": 17,
+     "agent_s": 353,
+     "gate_runs": 4,
+     "loc": 174
+    },
+    {
+     "round": 3,
+     "program": "lean_panel_v3",
+     "gate": "pass",
+     "done": 0.9417,
+     "done_lo": 0.92,
+     "done_hi": 0.9578,
+     "first_try": 0.7317,
+     "tries_per_line": 1.852,
+     "exceptions": 35,
+     "agent_s": 283,
+     "gate_runs": 1,
+     "loc": 149
+    },
+    {
+     "round": 4,
+     "program": "lean_panel_v4",
+     "gate": "pass",
+     "done": 0.9667,
+     "done_lo": 0.9491,
+     "done_hi": 0.9783,
+     "first_try": 0.7783,
+     "tries_per_line": 1.502,
+     "exceptions": 20,
+     "agent_s": 714,
+     "gate_runs": 6,
+     "loc": 155
+    }
+   ]
+  }
+ ],
+ "seeds": [
+  101,
+  102,
+  103
+ ],
+ "lines_per_arm": 600,
+ "platform": "Linux build of vr_cell on the simulated world (worldsim), motion none, fully automated; agent = Claude Opus 5.5 headless via agent/harness.py, gate = cell/tools/skill_gate.sh vs the previous round's program",
+ "note": "held-out runs are not bit-for-bit repeatable (3 cells share one world): round-to-round changes of 1-2 points are within run noise; a round without a gate pass keeps the previous program and its numbers",
+ "noise_note": "Held-out runs are not bit-for-bit repeatable (3 cells share one simulated world). Same program, same seeds, two runs: shaft 85.2% then 86.8% done, tin_lying 98.2% then 98.7%. Treat round-to-round changes of 1-2 points as noise.",
+ "ceiling_note": "ceiling = the success chance of the single best grasp a picker could choose if it knew the true item poses (searched with truth over 20 tote states, best tool; fingers None = no finger pair fits); compare it with the first-try rate, not the done rate: a line may retry, so done can pass the ceiling. It is an estimate (6 mm grid, 20 tote states), not a strict bound: polybag_v6 reached first try 0.675 against a ceiling of 0.63.",
+ "started": "2026-12-13 11:48:38",
+ "finished": "2026-12-13 15:47:16",
+ "timeline": [
+  {
+   "step": 0,
+   "new_kind": null,
+   "kinds": [
+    "bracket",
+    "bolt_box",
+    "sensor_module",
+    "hose_coil",
+    "brake_pad",
+    "small_casting",
+    "wiring_harness",
+    "shaft"
+   ],
+   "programs": {
+    "shaft": "shaft_v6"
+   },
+   "done_before": 1.0,
+   "done_before_lo": 0.9936,
+   "done_before_hi": 1.0,
+   "done_after": 1.0,
+   "done_after_lo": 0.9936,
+   "done_after_hi": 1.0,
+   "program": null,
+   "lines": 600,
+   "note": "baseline floor: car_factory goods, gear shaft on shaft_v6, everything else on the built-in picker"
+  },
+  {
+   "step": 1,
+   "new_kind": "heavy_sack",
+   "kinds": [
+    "bracket",
+    "bolt_box",
+    "sensor_module",
+    "hose_coil",
+    "brake_pad",
+    "small_casting",
+    "wiring_harness",
+    "shaft",
+    "heavy_sack"
+   ],
+   "programs": {
+    "shaft": "shaft_v6",
+    "heavy_sack": "heavy_sack_v2"
+   },
+   "program": "heavy_sack_v2",
+   "lines": 600,
+   "done_before": 0.975,
+   "done_before_lo": 0.9592,
+   "done_before_hi": 0.9848,
+   "done_after": 0.9867,
+   "done_after_lo": 0.9739,
+   "done_after_hi": 0.9932,
+   "kind_done_before": 0.6154,
+   "kind_done_after": 0.7949,
+   "kind_lines": 39,
+   "note": ""
+  },
+  {
+   "step": 2,
+   "new_kind": "parts_bag",
+   "kinds": [
+    "bracket",
+    "bolt_box",
+    "sensor_module",
+    "hose_coil",
+    "brake_pad",
+    "small_casting",
+    "wiring_harness",
+    "shaft",
+    "heavy_sack",
+    "parts_bag"
+   ],
+   "programs": {
+    "shaft": "shaft_v6",
+    "heavy_sack": "heavy_sack_v2",
+    "parts_bag": "parts_bag_v3"
+   },
+   "program": "parts_bag_v3",
+   "lines": 600,
+   "done_before": 0.91,
+   "done_before_lo": 0.8844,
+   "done_before_hi": 0.9304,
+   "done_after": 0.9333,
+   "done_after_lo": 0.9105,
+   "done_after_hi": 0.9507,
+   "kind_done_before": 0.3485,
+   "kind_done_after": 0.6364,
+   "kind_lines": 66,
+   "note": ""
+  },
+  {
+   "step": 3,
+   "new_kind": "flat_plate",
+   "kinds": [
+    "bracket",
+    "bolt_box",
+    "sensor_module",
+    "hose_coil",
+    "brake_pad",
+    "small_casting",
+    "wiring_harness",
+    "shaft",
+    "heavy_sack",
+    "parts_bag",
+    "flat_plate"
+   ],
+   "programs": {
+    "shaft": "shaft_v6",
+    "heavy_sack": "heavy_sack_v2",
+    "parts_bag": "parts_bag_v3",
+    "flat_plate": "flat_plate_v1"
+   },
+   "program": "flat_plate_v1",
+   "lines": 600,
+   "done_before": 0.865,
+   "done_before_lo": 0.8353,
+   "done_before_hi": 0.89,
+   "done_after": 0.9067,
+   "done_after_lo": 0.8807,
+   "done_after_hi": 0.9274,
+   "kind_done_before": 0.3778,
+   "kind_done_after": 1.0,
+   "kind_lines": 45,
+   "note": ""
+  },
+  {
+   "step": 4,
+   "new_kind": "spanner",
+   "kinds": [
+    "bracket",
+    "bolt_box",
+    "sensor_module",
+    "hose_coil",
+    "brake_pad",
+    "small_casting",
+    "wiring_harness",
+    "shaft",
+    "heavy_sack",
+    "parts_bag",
+    "flat_plate",
+    "spanner"
+   ],
+   "programs": {
+    "shaft": "shaft_v6",
+    "heavy_sack": "heavy_sack_v2",
+    "parts_bag": "parts_bag_v3",
+    "flat_plate": "flat_plate_v1",
+    "spanner": "spanner_v3"
+   },
+   "program": "spanner_v3",
+   "lines": 600,
+   "done_before": 0.9233,
+   "done_before_lo": 0.8992,
+   "done_before_hi": 0.942,
+   "done_after": 0.9283,
+   "done_after_lo": 0.9049,
+   "done_after_hi": 0.9464,
+   "kind_done_before": 0.9697,
+   "kind_done_after": 1.0,
+   "kind_lines": 66,
+   "note": ""
+  },
+  {
+   "step": 5,
+   "new_kind": "lean_panel",
+   "kinds": [
+    "bracket",
+    "bolt_box",
+    "sensor_module",
+    "hose_coil",
+    "brake_pad",
+    "small_casting",
+    "wiring_harness",
+    "shaft",
+    "heavy_sack",
+    "parts_bag",
+    "flat_plate",
+    "spanner",
+    "lean_panel"
+   ],
+   "programs": {
+    "shaft": "shaft_v6",
+    "heavy_sack": "heavy_sack_v2",
+    "parts_bag": "parts_bag_v3",
+    "flat_plate": "flat_plate_v1",
+    "spanner": "spanner_v3",
+    "lean_panel": "lean_panel_v4"
+   },
+   "program": "lean_panel_v4",
+   "lines": 600,
+   "done_before": 0.945,
+   "done_before_lo": 0.9238,
+   "done_before_hi": 0.9606,
+   "done_after": 0.9633,
+   "done_after_lo": 0.9451,
+   "done_after_hi": 0.9757,
+   "kind_done_before": 0.8889,
+   "kind_done_after": 0.963,
+   "kind_lines": 27,
+   "note": ""
+  }
+ ],
+ "timeline_note": "Floor-level series: the new kinds enter the car_factory mix one at a time, in a fixed order (heavy_sack, parts_bag, flat_plate, spanner, lean_panel; every loop had finished before the timeline ran). Each step's floor = car_factory's 8 kinds + the kinds entered so far + the new kind (24 SKUs round-robin over the kinds); done_before = whole-floor done with the new kind on the built-in picker, done_after = on the program its loop deployed; earlier kinds keep their programs, the gear shaft runs shaft_v6 throughout. 600 lines per arm (seeds 101-103 x 200), Linux build of vr_cell, SIMULATED world, 3 cells, motion none. lo/hi = 95% Wilson interval."
+}

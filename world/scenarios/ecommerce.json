@@ -1,0 +1,30 @@
+{
+ "name": "ecommerce",
+ "about": "fulfilment floor, consumer goods; 8 training kinds + 4 held-out kinds, each on 2 SKUs",
+ "skus": [
+  "box_small",
+  "box_large",
+  "box_lean",
+  "bottle_standing",
+  "bottle_lying",
+  "can_standing",
+  "pouch_flat",
+  "blister_card",
+  "tin_lying",
+  "polybag",
+  "tube_flat",
+  "mallet",
+  "box_small",
+  "box_large",
+  "box_lean",
+  "bottle_standing",
+  "bottle_lying",
+  "can_standing",
+  "pouch_flat",
+  "blister_card",
+  "tin_lying",
+  "polybag",
+  "tube_flat",
+  "mallet"
+ ]
+}

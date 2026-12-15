@@ -1,0 +1,153 @@
+{
+ "name": "tl_step5_after",
+ "kinds": [
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "brake_pad",
+  "small_casting",
+  "wiring_harness",
+  "shaft",
+  "heavy_sack",
+  "parts_bag",
+  "flat_plate",
+  "spanner",
+  "lean_panel"
+ ],
+ "programs": {
+  "shaft": "shaft_v6",
+  "heavy_sack": "heavy_sack_v2",
+  "parts_bag": "parts_bag_v3",
+  "flat_plate": "flat_plate_v1",
+  "spanner": "spanner_v3",
+  "lean_panel": "lean_panel_v4"
+ },
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.9633,
+ "done_lo": 0.9451,
+ "done_hi": 0.9757,
+ "first_try": 0.795,
+ "exceptions": 22,
+ "per_kind": {
+  "shaft": {
+   "lines": 54,
+   "ok": 54,
+   "first": 53,
+   "by_skill": 54,
+   "done": 1.0,
+   "done_lo": 0.9336,
+   "done_hi": 1.0
+  },
+  "parts_bag": {
+   "lines": 51,
+   "ok": 41,
+   "first": 24,
+   "by_skill": 51,
+   "done": 0.8039,
+   "done_lo": 0.6754,
+   "done_hi": 0.8898
+  },
+  "wiring_harness": {
+   "lines": 39,
+   "ok": 39,
+   "first": 7,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9103,
+   "done_hi": 1.0
+  },
+  "brake_pad": {
+   "lines": 51,
+   "ok": 51,
+   "first": 51,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.93,
+   "done_hi": 1.0
+  },
+  "flat_plate": {
+   "lines": 30,
+   "ok": 30,
+   "first": 29,
+   "by_skill": 30,
+   "done": 1.0,
+   "done_lo": 0.8865,
+   "done_hi": 1.0
+  },
+  "lean_panel": {
+   "lines": 27,
+   "ok": 26,
+   "first": 21,
+   "by_skill": 27,
+   "done": 0.963,
+   "done_lo": 0.8172,
+   "done_hi": 0.9934
+  },
+  "bracket": {
+   "lines": 33,
+   "ok": 33,
+   "first": 33,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.8957,
+   "done_hi": 1.0
+  },
+  "sensor_module": {
+   "lines": 69,
+   "ok": 69,
+   "first": 67,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9473,
+   "done_hi": 1.0
+  },
+  "spanner": {
+   "lines": 57,
+   "ok": 57,
+   "first": 37,
+   "by_skill": 57,
+   "done": 1.0,
+   "done_lo": 0.9369,
+   "done_hi": 1.0
+  },
+  "small_casting": {
+   "lines": 39,
+   "ok": 39,
+   "first": 38,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9103,
+   "done_hi": 1.0
+  },
+  "hose_coil": {
+   "lines": 48,
+   "ok": 48,
+   "first": 46,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9259,
+   "done_hi": 1.0
+  },
+  "heavy_sack": {
+   "lines": 42,
+   "ok": 31,
+   "first": 11,
+   "by_skill": 42,
+   "done": 0.7381,
+   "done_lo": 0.5893,
+   "done_hi": 0.847
+  },
+  "bolt_box": {
+   "lines": 60,
+   "ok": 60,
+   "first": 60,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9398,
+   "done_hi": 1.0
+  }
+ },
+ "platform": "Linux build of vr_cell, simulated world, 3 cells, net chooser, motion none, fully automated"
+}

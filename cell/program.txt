@@ -1,0 +1,15 @@
+# taught once with the pendant (CONTRACT v2.2: bin dock (-0.375,-0.70), order dock (+0.375,-0.70), arm base at 0,0 =
+# the scaled baby-arm base plate; totes stay on their 0.30 m robots: inner floor 0.32, rim 0.52)
+HOME 0.000 -0.550 0.850
+VIA 0.000 -0.650 0.800
+TOTE 0.255 -0.760 0.320
+COLS 3
+PITCH 0.12
+APPROACH 0.20
+DROP 0.015
+VMAX 1.8
+FLOOR 0.320
+BINTOP 0.520
+TOTETOP 0.520
+TOOLDOCK 0.000 -0.450 0.500
+TOOLSWAP 2.5

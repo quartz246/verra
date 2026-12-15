@@ -1,0 +1,9 @@
+{
+ "job": "20261213-141109-heavy_sack",
+ "kind": "heavy_sack",
+ "name": "heavy_sack_v1",
+ "seconds": 89,
+ "gate_runs": 0,
+ "passed": false,
+ "final": "I couldn't run the gate, so `skill.c` is written but untested. Running `./gate` needs your approval, and so did running Python and `gcc` locally. No gate runs have been used; all 6 are still available.\n\n**What the field data shows** (60 lines with the built-in chooser: 63% done, 3.92 tries per line):\n- **Fingers are useless here.** 0 of 25 finger tries held. A flat sack is 150 mm across and the fingers open to at most 110 mm.\n- **Suction worked, but rarely.** All 38 successful picks were suction, about 18% of suction tries. That fits a heavy, porous sack: the cup only holds near the sack's centre of mass, on a smooth spot, with a good seal.\n\n**What `skill.c` does:**\n- Uses only suction.\n- Finds the flat surfaces in the tote by sampling a grid of points plus the built-in chooser's candidates.\n- Ranks them by height, by how close their area is to one whole visible sack (about 0.033 m\u00b2; much larger means two sacks merged), by how far the middle sits from the edge, and by tilt.\n- For each of the best 4 sacks, aims the cup at the smoothest, flattest spot near the centre of the surface, at least 26 mm in from the edge.\n- Each try comes down slowly (0.12 m/s), presses 12 mm into the cloth and holds the vacuum for 1000 ms before lifting.\n- If it finds no usable spot on the first frame, it asks the cell to stir the tote first. After a stir it hands the line to the built-in chooser.\n- All points stay 25 mm inside the tote walls and heights are kept in the allowed range, so the cell shouldn't drop any attempts.\n\nTo continue, either approve `./gate` (each run takes about a minute) or run it yourself and paste the output. I'll adjust the skill from the results and stop as soon as a run says `VERDICT pass`."
+}

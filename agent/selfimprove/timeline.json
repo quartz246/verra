@@ -1,0 +1,203 @@
+[
+ {
+  "step": 0,
+  "new_kind": null,
+  "kinds": [
+   "bracket",
+   "bolt_box",
+   "sensor_module",
+   "hose_coil",
+   "brake_pad",
+   "small_casting",
+   "wiring_harness",
+   "shaft"
+  ],
+  "programs": {
+   "shaft": "shaft_v6"
+  },
+  "done_before": 1.0,
+  "done_before_lo": 0.9936,
+  "done_before_hi": 1.0,
+  "done_after": 1.0,
+  "done_after_lo": 0.9936,
+  "done_after_hi": 1.0,
+  "program": null,
+  "lines": 600,
+  "note": "baseline floor: car_factory goods, gear shaft on shaft_v6, everything else on the built-in picker"
+ },
+ {
+  "step": 1,
+  "new_kind": "heavy_sack",
+  "kinds": [
+   "bracket",
+   "bolt_box",
+   "sensor_module",
+   "hose_coil",
+   "brake_pad",
+   "small_casting",
+   "wiring_harness",
+   "shaft",
+   "heavy_sack"
+  ],
+  "programs": {
+   "shaft": "shaft_v6",
+   "heavy_sack": "heavy_sack_v2"
+  },
+  "program": "heavy_sack_v2",
+  "lines": 600,
+  "done_before": 0.975,
+  "done_before_lo": 0.9592,
+  "done_before_hi": 0.9848,
+  "done_after": 0.9867,
+  "done_after_lo": 0.9739,
+  "done_after_hi": 0.9932,
+  "kind_done_before": 0.6154,
+  "kind_done_after": 0.7949,
+  "kind_lines": 39,
+  "note": ""
+ },
+ {
+  "step": 2,
+  "new_kind": "parts_bag",
+  "kinds": [
+   "bracket",
+   "bolt_box",
+   "sensor_module",
+   "hose_coil",
+   "brake_pad",
+   "small_casting",
+   "wiring_harness",
+   "shaft",
+   "heavy_sack",
+   "parts_bag"
+  ],
+  "programs": {
+   "shaft": "shaft_v6",
+   "heavy_sack": "heavy_sack_v2",
+   "parts_bag": "parts_bag_v3"
+  },
+  "program": "parts_bag_v3",
+  "lines": 600,
+  "done_before": 0.91,
+  "done_before_lo": 0.8844,
+  "done_before_hi": 0.9304,
+  "done_after": 0.9333,
+  "done_after_lo": 0.9105,
+  "done_after_hi": 0.9507,
+  "kind_done_before": 0.3485,
+  "kind_done_after": 0.6364,
+  "kind_lines": 66,
+  "note": ""
+ },
+ {
+  "step": 3,
+  "new_kind": "flat_plate",
+  "kinds": [
+   "bracket",
+   "bolt_box",
+   "sensor_module",
+   "hose_coil",
+   "brake_pad",
+   "small_casting",
+   "wiring_harness",
+   "shaft",
+   "heavy_sack",
+   "parts_bag",
+   "flat_plate"
+  ],
+  "programs": {
+   "shaft": "shaft_v6",
+   "heavy_sack": "heavy_sack_v2",
+   "parts_bag": "parts_bag_v3",
+   "flat_plate": "flat_plate_v1"
+  },
+  "program": "flat_plate_v1",
+  "lines": 600,
+  "done_before": 0.865,
+  "done_before_lo": 0.8353,
+  "done_before_hi": 0.89,
+  "done_after": 0.9067,
+  "done_after_lo": 0.8807,
+  "done_after_hi": 0.9274,
+  "kind_done_before": 0.3778,
+  "kind_done_after": 1.0,
+  "kind_lines": 45,
+  "note": ""
+ },
+ {
+  "step": 4,
+  "new_kind": "spanner",
+  "kinds": [
+   "bracket",
+   "bolt_box",
+   "sensor_module",
+   "hose_coil",
+   "brake_pad",
+   "small_casting",
+   "wiring_harness",
+   "shaft",
+   "heavy_sack",
+   "parts_bag",
+   "flat_plate",
+   "spanner"
+  ],
+  "programs": {
+   "shaft": "shaft_v6",
+   "heavy_sack": "heavy_sack_v2",
+   "parts_bag": "parts_bag_v3",
+   "flat_plate": "flat_plate_v1",
+   "spanner": "spanner_v3"
+  },
+  "program": "spanner_v3",
+  "lines": 600,
+  "done_before": 0.9233,
+  "done_before_lo": 0.8992,
+  "done_before_hi": 0.942,
+  "done_after": 0.9283,
+  "done_after_lo": 0.9049,
+  "done_after_hi": 0.9464,
+  "kind_done_before": 0.9697,
+  "kind_done_after": 1.0,
+  "kind_lines": 66,
+  "note": ""
+ },
+ {
+  "step": 5,
+  "new_kind": "lean_panel",
+  "kinds": [
+   "bracket",
+   "bolt_box",
+   "sensor_module",
+   "hose_coil",
+   "brake_pad",
+   "small_casting",
+   "wiring_harness",
+   "shaft",
+   "heavy_sack",
+   "parts_bag",
+   "flat_plate",
+   "spanner",
+   "lean_panel"
+  ],
+  "programs": {
+   "shaft": "shaft_v6",
+   "heavy_sack": "heavy_sack_v2",
+   "parts_bag": "parts_bag_v3",
+   "flat_plate": "flat_plate_v1",
+   "spanner": "spanner_v3",
+   "lean_panel": "lean_panel_v4"
+  },
+  "program": "lean_panel_v4",
+  "lines": 600,
+  "done_before": 0.945,
+  "done_before_lo": 0.9238,
+  "done_before_hi": 0.9606,
+  "done_after": 0.9633,
+  "done_after_lo": 0.9451,
+  "done_after_hi": 0.9757,
+  "kind_done_before": 0.8889,
+  "kind_done_after": 0.963,
+  "kind_lines": 27,
+  "note": ""
+ }
+]

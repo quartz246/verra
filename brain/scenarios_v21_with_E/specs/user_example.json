@@ -1,0 +1,4 @@
+{"w": 48, "h": 30, "rack_depth": 1, "aisle": 2, "rack_run": "ew", "arms": 3, "robots": 20,
+ "zones": [{"name": "storage", "rect": [2, 8, 20, 27]},
+           {"name": "picking", "rect": [23, 14, 36, 27]},
+           {"name": "shipping", "rect": [39, 18, 45, 27]}]}

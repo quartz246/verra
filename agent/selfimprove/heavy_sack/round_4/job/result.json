@@ -1,0 +1,13 @@
+{
+ "job": "20261213-143724-heavy_sack",
+ "kind": "heavy_sack",
+ "name": "heavy_sack_v2",
+ "seconds": 329,
+ "gate_runs": 4,
+ "passed": true,
+ "final": "**What the item needed:** the suction cup at a sack's centre of mass so the 1.6 kg sack doesn't peel off, and only a light press (3 mm). Pressing deep (13 mm) was a disaster: first-try success fell to 1.7% and lines done fell from 55% to 30%.\n\n**What `skill.c` does:** it takes the built-in chooser's best suction pick first, with a bonus when that pick is within 40 mm of the centre of a large, exposed sack top. The next tries go to the centres of the other sack tops, then to the remaining built-in picks, each on a different sack. It presses 3 mm, waits 1.5 s before lifting and comes down at 0.12 m/s.\n\n**Passing run (gate run 4 of 6):** 68.3% of lines done vs 60.8% for the current program, 6.35 vs 7.33 tries per line (13% fewer), 38 vs 47 exceptions, no attempts dropped, slowest answer 3.8 ms.\n\nThe tries-per-line margin is only 3 points past the 10% bar, and the current program's own results moved noticeably between runs, so expect smaller gains in some batches. Run 3 was lost to a build error (an unused variable), because I couldn't compile locally without approval.",
+ "deployed": true,
+ "sha256": "950b2a5a5003509c8ce0539915c5812e0749cdb265a791ef7ff38c3b6a20fa06",
+ "lines": 124,
+ "build_tail": "BUILT\n"
+}

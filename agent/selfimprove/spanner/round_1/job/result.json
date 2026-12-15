@@ -1,0 +1,13 @@
+{
+ "job": "20261213-144547-spanner",
+ "kind": "spanner",
+ "name": "spanner_v1",
+ "seconds": 238,
+ "gate_runs": 2,
+ "passed": true,
+ "final": "The gate says `VERDICT pass` on run 2 of 6, so I've stopped as the task says. But the skill isn't actually better, and the pass may well be noise.\n\n1. **What the item needed:** fingers only. The 36 mm suction cup fits on no face of the spanner (shank 25 mm, head 30 mm), and suction held 0 of 24 times in the field data. The idea was also to grip across the shank at the 1 kg spanner's centre of mass, about 23 mm from the middle toward the head, so it doesn't twist out.\n2. **What my skill does:** for each built-in finger candidate it measures the spanner's axis and length from the height map, finds the head end (taller and wider) and moves the grip to the centre of mass, centred across the shank. It tries up to 4 of these, top of the pile first. Then it falls back to the built-in's own finger candidates, and stirs the tote if there's nothing to grip.\n3. **Numbers from the passing run:** done 99.2% (lower bound 95.4%) vs 94.2% for the built-in, exceptions 1 vs 7. Tries per line were 3.42 vs 1.95, and first-try success 10% vs 49%. No attempts dropped; slowest answer 0.14 ms.\n\nIt passed only because its done rate's lower bound (95.4%) edged over the control's 94.2%. In run 1 the same comparison failed, because the control finished 97.5% of lines. The extra finished lines most likely come from the fallback built-in candidates and from making more tries per line, not from my grip logic. My centre-of-mass grips almost never held in either run: lines finished by them were 16 of 120 in run 1 and 12 in run 2. Using the built-in's finger height instead of my own changed nothing, so the problem lies elsewhere. Possibly the axis or length measurement, or the head detection. I can't tell which, because the gate shows no per-attempt detail.\n\nI wouldn't ship this as is. Four gate runs are left. The cheapest next check is to try the built-in's candidate unchanged first and add my centre-of-mass grip only as a second attempt, to see whether my geometry helps or hurts. Do you want me to use more runs, or keep this pass?",
+ "deployed": true,
+ "sha256": "949989792d9572b2f1d74a7ae7d87f42d25f12ba56183621ed8d6ad1e131115b",
+ "lines": 116,
+ "build_tail": "BUILT\n"
+}

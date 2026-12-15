@@ -1,0 +1,1 @@
+lean_panel lean_panel_v3 held-out 101,102,103: 600 lines, done 94.2% [92.0, 95.8], first try 73.2%, 1.85 tries/line, 35 exceptions (skill planned 600 lines)

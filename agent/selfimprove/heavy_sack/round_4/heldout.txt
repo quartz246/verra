@@ -1,0 +1,1 @@
+heavy_sack heavy_sack_v2 held-out 101,102,103: 600 lines, done 56.5% [52.5, 60.4], first try 21.2%, 7.36 tries/line, 261 exceptions (skill planned 600 lines)

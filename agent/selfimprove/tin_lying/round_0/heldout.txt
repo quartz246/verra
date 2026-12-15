@@ -1,0 +1,1 @@
+tin_lying builtin held-out 101,102,103: 600 lines, done 98.7% [97.4, 99.3], first try 65.7%, 1.62 tries/line, 8 exceptions (skill planned 0 lines)

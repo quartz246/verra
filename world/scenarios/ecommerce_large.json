@@ -1,0 +1,30 @@
+{
+ "name": "ecommerce_large",
+ "about": "same goods as ecommerce; the floor (qnx2) is the large layout",
+ "skus": [
+  "box_small",
+  "box_large",
+  "box_lean",
+  "bottle_standing",
+  "bottle_lying",
+  "can_standing",
+  "pouch_flat",
+  "blister_card",
+  "tin_lying",
+  "polybag",
+  "tube_flat",
+  "mallet",
+  "box_small",
+  "box_large",
+  "box_lean",
+  "bottle_standing",
+  "bottle_lying",
+  "can_standing",
+  "pouch_flat",
+  "blister_card",
+  "tin_lying",
+  "polybag",
+  "tube_flat",
+  "mallet"
+ ]
+}

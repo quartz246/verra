@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verra floor live</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0d18;--pan:#121829;--line:#222b45;--ink:#e6e9f4;--mute:#8d96b3;--cob:#3d6bff;--ord:#c46bff;--ok:#38d48a;--bad:#ff5a47;--warn:#ffc23d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,sans-serif;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 14px;background:#0d1224;border-bottom:1px solid var(--line)}
+header h1{font:600 17px/1 system-ui,sans-serif;margin:0 10px 0 0}
+.k{display:flex;flex-direction:column}.k b{font-size:18px;font-variant-numeric:tabular-nums;line-height:1.1}.k span{font-size:12px;color:var(--mute)}
+#conn{margin-left:auto;font-size:12px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);grid-template-rows:minmax(0,1fr) minmax(0,38%);gap:8px;padding:8px;height:calc(100% - 56px)}
+@media(max-width:900px){body{overflow:auto}main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}}
+.box{background:var(--pan);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.box h2{font:600 13px/1 system-ui,sans-serif;margin:0;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--mute);display:flex;gap:10px;align-items:center}
+.box h2 b{color:var(--ink)}
+#floorbox{grid-row:1;grid-column:1;position:relative}
+#cv{width:100%;flex:1;display:block;cursor:crosshair}
+#legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 12px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#feedbox{grid-row:1 / span 2;grid-column:2}
+#feed{flex:1;overflow-y:auto;padding:4px 0;font-size:13.5px}
+.f{display:grid;grid-template-columns:58px 74px minmax(0,1fr);gap:8px;padding:4px 12px;border-bottom:1px solid #182038}
+.f .t{color:var(--mute);font-variant-numeric:tabular-nums}.f .w{font-weight:600}
+.f.brain .w{color:var(--cob)}.f.arm .w{color:var(--warn)}.f.agent .w{color:var(--ord)}.f.world .w{color:#5ec8d6}.f.bad .x{color:var(--bad)}.f.good .x{color:var(--ok)}
+#lower{grid-row:2;grid-column:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;min-height:0}
+@media(max-width:900px){#lower{grid-template-columns:minmax(0,1fr)}#feedbox{grid-row:auto;grid-column:auto;height:60vh}#floorbox{height:70vh}}
+.scroll{overflow:auto;flex:1}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #182038;white-space:nowrap}
+th{color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--pan)}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+.chip{display:inline-block;padding:0 6px;margin:1px 2px 1px 0;font-size:12px;border-radius:3px;background:#1e2742;color:var(--mute)}
+.chip.d{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.chip.a{background:color-mix(in srgb,var(--cob) 25%,transparent);color:#9db3ff}
+.chip.x{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tabs button{background:none;border:0;color:var(--mute);font:600 12px system-ui;padding:4px 8px;cursor:pointer;border-radius:3px}
+.tabs button.on{background:#1e2742;color:var(--ink)}
+#tip{position:absolute;pointer-events:none;background:#0d1224ee;border:1px solid var(--line);padding:8px 10px;font-size:12.5px;max-width:320px;display:none;z-index:5}
+#robotcard{position:absolute;right:10px;top:44px;width:min(360px,60%);background:#0d1224f2;border:1px solid var(--line);padding:10px 12px;font-size:12.5px;display:none;z-index:4;max-height:70%;overflow:auto}
+#robotcard h3{margin:0 0 6px;font-size:14px}#robotcard .x{float:right;cursor:pointer;color:var(--mute)}
+#robotcard p{margin:3px 0;color:var(--mute)}#robotcard p b{color:var(--ink);font-weight:500}
+.empty{color:var(--mute);padding:12px}
+</style></head><body>
+<header>
+<h1>Verra floor, live</h1>
+<div class="k"><b id="kRate">–</b><span>lines / min</span></div>
+<div class="k"><b id="kLines">–</b><span>lines done</span></div>
+<div class="k"><b id="kOrders">–</b><span>orders shipped</span></div>
+<div class="k"><b id="kWait">–</b><span>lines waiting</span></div>
+<div class="k"><b id="kBusy">–</b><span>robots working</span></div>
+<div class="k"><b id="kStuck">–</b><span>robots held up</span></div>
+<div class="k"><b id="kShelf">–</b><span>on problem shelf</span></div>
+<div class="k"><b id="kSafe">–</b><span>contacts · closest</span></div>
+<span id="conn">connecting…</span>
+</header>
+<main>
+<section class="box" id="floorbox"><h2>The floor <b id="scen"></b><span id="hover" style="margin-left:auto;font-weight:400"></span></h2>
+<canvas id="cv"></canvas>
+<div id="legend"></div>
+<div id="tip"></div>
+<div id="robotcard"></div>
+</section>
+<section class="box" id="feedbox"><h2>What is happening <div class="tabs" id="ftabs"></div></h2><div id="feed"></div></section>
+<div id="lower">
+<section class="box"><h2>Arms <span style="font-weight:400">each picks from the stock tote at its bin dock into the order tote beside it</span></h2><div class="scroll"><table><thead><tr><th>Arm</th><th>At the dock now</th><th>Queue</th><th>Last pick</th><th>Picks / fails</th><th>Order tote</th><th>Program</th></tr></thead><tbody id="arms"></tbody></table></div></section>
+<section class="box"><h2><span id="lowtitle">Orders</span><div class="tabs" id="ltabs"></div></h2><div class="scroll" id="lowbody"></div></section>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={map:{w:0,h:0,rows:[],cells:[],outs:[],manual:null,exc:[]},robots:new Map(),traces:new Map(),routes:new Map(),skus:{},orders:new Map(),orderList:[],
+  arms:[],metric:{},safety:{},shelf:new Map(),cases:new Map(),says:[],feed:[],person:null,stock:new Map(),scen:'',lastT:0,picks:[]};
+const CELL=0.75;
+const now=()=>performance.now();
+// ---------- feed ----------
+const FT=['all','brain','arms','agents','problems'];let ftab='all';
+$('ftabs').innerHTML=FT.map(t=>`<button data-t="${t}" class="${t==='all'?'on':''}">${t}</button>`).join('');
+$('ftabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;ftab=t;[...$('ftabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderFeed()};
+let refRx=0,refWall=Date.now(),curRx=0;
+function clockOf(rx){if(!rx||!refRx)return new Date().toTimeString().slice(0,8);return new Date(refWall-(refRx-rx)/1e6).toTimeString().slice(0,8)}
+function clock(){return clockOf(curRx)}
+function say(cls,who,text,tags){S.feed.push({c:cls,w:who,x:text,rx:curRx,g:tags||cls});if(S.feed.length>600)S.feed.splice(0,S.feed.length-600);feedDirty=true}
+let feedDirty=false;
+function renderFeed(){feedDirty=false;const box=$('feed');const atTop=box.scrollTop<40;
+  const items=S.feed.filter(f=>ftab==='all'||f.g.includes(ftab)).slice(-250).reverse();
+  box.innerHTML=items.map(f=>`<div class="f ${f.c}"><span class="t">${clockOf(f.rx)}</span><span class="w">${esc(f.w)}</span><span class="x">${esc(f.x)}</span></div>`).join('')||'<div class="empty">Waiting for the floor…</div>';
+  if(atTop)box.scrollTop=0}
+// ---------- names ----------
+const skuName=s=>{const k=S.skus[s];return k?k.name:('item '+s)};
+const armOf=c=>{if(!S.arms[c])S.arms[c]={picks:0,fails:0,last:null,visit:null,otote:0,slots:0,skill:'built-in'};return S.arms[c]};
+// ---------- ingest ----------
+const BRAIN_EV_SHOW=new Set(['assigned','load','unload','batch','shipped','exception','stop_person','go_person','down','resync','wait']);
+function ingest(m,isLive){
+  const k=m.k,src=m.src;if(m.rx)curRx=m.rx;const live=true;
+  if(src==='brain'){
+    if(k==='robots'){for(const r of m.r){S.robots.set(r[0],{id:r[0],x:r[1],y:r[2],h:r[3],st:r[4],tote:r[5],why:r[6],rev:(m.rev||[]).includes(r[0])})}return}
+    if(k==='map'){const M=S.map;M.w=m.w;M.h=m.h;if(m.part===0){M.manual=m.manual;M.outs=m.outbounds||[m.outbound];M.exc=m.exception_slots||[];M.empties=m.empties||null}
+      if(m.cells)for(const c of m.cells)M.cells[c.id]=c;
+      if(m.rows&&m.rows.length)m.rows.forEach((r,i)=>M.rows[m.row0+i]=r);return}
+    if(k==='trace'){const a=S.traces.get(m.robot)||[];a.push({t:clock(),ev:m.ev,why:m.why});if(a.length>14)a.shift();S.traces.set(m.robot,a);
+      if(live&&BRAIN_EV_SHOW.has(m.ev)&&!(m.ev==='wait'&&/^will wait/.test(m.why||''))){const bad=m.ev==='exception'||m.ev==='down';say('brain'+(bad?' bad':m.ev==='shipped'?' good':''),'brain',m.why,bad?'brain problems':'brain')}return}
+    if(k==='route'){if(isLive)S.routes.set(m.robot,{p:m.path,t:now()});return}
+    if(k==='order'){
+      if(m.ev==='new'){const o={id:m.order,lines:m.lines.map((s,i)=>({sku:s,name:m.names?m.names[i]:skuName(s),st:'wait'})),ship:false,t:clock()};S.orders.set(m.order,o);S.orderList.push(m.order);if(S.orderList.length>300)S.orders.delete(S.orderList.shift());
+        if(live)say('brain','brain',`order ${m.order} comes in: ${o.lines.map(l=>l.name.replace(/_/g,' ')).join(', ')}`,'brain')}
+      else{const o=S.orders.get(m.order);if(o&&o.lines[m.line]!==undefined){if(m.ev==='line_assigned')o.lines[m.line].st='go';if(m.ev==='line_done')o.lines[m.line].st='done';if(m.ev==='line_exception')o.lines[m.line].st='x'}
+        if(m.ev==='shipped'){if(o)o.ship=true;if(live)say('brain good','brain',`order ${m.order} shipped after ${Math.round(m.cycle_s)} s (${m.lines} lines${m.exceptions?', '+m.exceptions+' on the problem shelf':''})`,'brain')}}
+      return}
+    if(k==='metric'){S.metric=m;return}
+    if(k==='safety'){S.safety=m;return}
+    if(k==='visit'){const a=armOf(m.arm);a.lastVisit=m;return}
+    if(k==='exception'){S.shelf.set(m.tote,m);if(live)say('brain bad','brain',`tote ${m.tote} (${(m.kind||'').replace(/_/g,' ')}) goes to the problem shelf: arm ${m.arm} could not pick it for order ${m.order}`,'brain problems');return}
+    if(k==='skill'){if(m.name!==undefined&&m.kind){for(const a of S.arms)if(a)a['skill_'+m.kind]=m.name}
+      if(live){if(m.ev==='strike')say('arm bad','arm '+m.cell,`program ${m.skill} strike ${m.strikes}: ${m.why}`,'arms agents problems');
+        else if(m.ev==='rollback')say('agent bad','brain',`program ${m.name} rolled back: ${m.why}`,'agents problems');
+        else if(m.ev!=='plan'&&m.name)say('agent','brain',`${m.kind} items now picked with program ${m.name||'built-in'}`,'agents')}
+      return}
+    if(k==='adapt'){if(live)say('brain bad','brain',`${(m.kind||'').replace(/_/g,' ')} items are ${m.reason}: ${m.exceptions} misses in ${m.window} picks`,'brain problems');return}
+    if(k==='reset'){if(live)say('brain','brain',m.phase==='returning'?`Start over (${m.by}): every robot drives home`:`Start over done: fresh floor, epoch ${m.epoch}`,'brain');if(m.phase==='done'){S.shelf.clear();S.orders.clear();S.orderList=[]}return}
+    if(k==='error'){if(live)say('brain bad','brain',m.what+(m.robot!==undefined?` (robot ${m.robot}, arm ${m.arm}, ${m.s} s)`:''),'brain problems');return}
+    if(k==='collision'){if(live)say('brain bad','brain',`CONTACT: robots ${m.a} and ${m.b} at ${m.d.toFixed(2)} m`,'brain problems');return}
+    if(k==='person'){if(!isLive)return;S.person={x:m.x,y:m.y,t:now(),stop:m.stop_at_m||1.85};return}
+    if(k==='scenario'&&live){say('brain','brain',m.ok?`switching to floor ${m.name}`:`floor ${m.name} refused: ${m.reason}`,'brain');return}
+    return}
+  if(src==='cell'){
+    if(k==='pick'){const a=armOf(m.cell);a.last={ok:m.ok,sku:m.sku,tries:m.tries,ms:m.ms,tool:m.tool,skill:m.skill,t:isLive?now():now()-Math.max(0,(refRx-(m.rx||refRx))/1e6),rx:m.rx,tote:m.tote};if(m.ok)a.picks++;else a.fails++;
+      if(m.skill)a.skill=m.skill==='builtin'?'built-in':m.skill;
+      if(live)say('arm'+(m.ok?'':' bad'),'arm '+m.cell,m.ok?`picked ${skuName(m.sku)} from tote ${m.tote} (${m.tries} ${m.tries>1?'tries':'try'}, ${(m.ms/1000).toFixed(1)} s, ${m.tool})`:`could not pick ${skuName(m.sku)} from tote ${m.tote} after ${m.tries} tries`,m.ok?'arms':'arms problems');return}
+    if(k==='trace'){if(live&&m.ev&&/fail|drop|miss|help|strike|exception|give/.test(m.ev+' '+m.why))say('arm bad','arm '+m.cell,m.why,'arms problems');return}
+    return}
+  if(src==='world'){
+    if(k==='skus'){for(const s of m.skus)S.skus[s.sku]=s;S.scen=m.scenario;return}
+    if(k==='miss'){if(live)say('world bad','arm '+m.cell,`${m.tool||'grip'} missed: ${m.why}`,'arms problems');return}
+    if(k==='stock'){S.stock.set(m.tote,m.left);return}
+    if(k==='restock'&&live){say('world','world',`tote ${m.tote} refilled`,'brain');return}
+    if(k==='reset'&&live){say('world','world','world reset: every tote back to its start content','brain');return}
+    return}
+  if(src==='agent'){
+    if(k==='case'){const c=S.cases.get(m.case)||{id:m.case};Object.assign(c,m,{t:clock()});S.cases.set(m.case,c);
+      if(live)say('agent'+(m.pass===false?' bad':m.pass?' good':''),'agent',`case ${m.case}: ${m.stage}${m.try?' (try '+m.try+')':''}${m.pass===undefined?'':m.pass?' passed':' failed'}${m.why?' - '+m.why:''}`,'agents');return}
+    if(k==='say'){S.says.push({t:clock(),...m});if(S.says.length>80)S.says.shift();if(live)say('agent',m.role||'agent',m.text,'agents');return}
+    if(live)say('agent','agent',`${k}${m.case?' '+m.case:''}${m.name?' '+m.name:''}${m.why?': '+m.why:''}${m.text?': '+m.text:''}`,'agents');
+    return}
+  if(src==='op'&&k==='cmd'&&live&&m.sent&&m.sent.cmd!=='watch'){say('brain','operator',`command: ${JSON.stringify(m.sent).slice(0,120)}`,'brain')}
+}
+// ---------- stream ----------
+let liveMode=false;
+function connect(){
+  const es=new EventSource('stream');
+  es.addEventListener('run',e=>{const d=JSON.parse(e.data);S.robots.clear();liveMode=false;$('conn').textContent='recording '+d.file})
+  es.addEventListener('boot',e=>{const a=JSON.parse(e.data);for(let i=a.length-1;i>=0;i--)if(a[i].rx){if(a[i].rx>refRx){refRx=a[i].rx;refWall=Date.now()}break}for(const m of a)ingest(m,false);feedDirty=true});
+  es.addEventListener('live',()=>{liveMode=true;say('brain','page','connected: from here on everything is live','brain');renderAll()});
+  es.addEventListener('ev',e=>{const a=JSON.parse(e.data);for(const m of a){if(m.rx&&m.rx>refRx){refRx=m.rx;refWall=Date.now()}ingest(m,true)}});
+  es.onerror=()=>{$('conn').textContent='reconnecting…'};
+}
+connect();
+// ---------- canvas ----------
+const cv=$('cv'),cx2=cv.getContext('2d');let sc=10,ox=0,oy=0;
+const COL={'#':'#2f3a5c','K':'#1a2140','W':'#0f1426','.':'#151c33','C':'#3d6bff','O':'#c46bff','X':'#ff7a45','M':'#ffc23d','E':'#5ec8d6','H':'#24305a'};
+function jobColor(r){if(r.st===5)return'#ff5a47';if(r.st===6||r.why==='person')return'#ffffff';
+  if(r.tote>=5000)return'#c46bff';if(r.tote>=1000)return r.st===2?'#9db3ff':'#3d6bff';if(r.why==='lane'||r.why==='route'||r.why==='separation'||r.why==='lease')return'#ffc23d';
+  if(r.st===0)return'#4a5574';return'#7d8fbf'}
+$('legend').innerHTML=[['#3d6bff','carrying a stock tote'],['#c46bff','carrying an order tote'],['#7d8fbf','driving empty'],['#4a5574','parked'],['#ffc23d','waiting (queue, route, spacing)'],['#ffffff','stopped for a person'],['#ff5a47','down']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+function fit(){const r=cv.getBoundingClientRect();const dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;cx2.setTransform(dpr,0,0,dpr,0,0);
+  const M=S.map;if(!M.w)return;sc=Math.min(r.width/(M.w*CELL),r.height/(M.h*CELL));ox=(r.width-M.w*CELL*sc)/2;oy=(r.height-M.h*CELL*sc)/2}
+const roC=new ResizeObserver(fit);roC.observe(cv);
+const X=x=>ox+x*sc,Y=y=>oy+y*sc;
+function draw(){
+  const M=S.map,g=cx2,w=cv.clientWidth,h=cv.clientHeight;g.clearRect(0,0,w,h);
+  if(!M.w||!M.rows.length){g.fillStyle='#8d96b3';g.font='14px system-ui';g.fillText('waiting for the floor plan (sent every 5 s)…',16,24);return}
+  if(!sc||sc===10)fit();
+  const c=CELL*sc;
+  for(let y=0;y<M.h;y++){const row=M.rows[y];if(!row)continue;for(let x=0;x<M.w;x++){const ch=row[x];g.fillStyle=COL[ch]||'#151c33';
+    if(ch==='#'||ch==='K'){g.fillRect(X(x*CELL)+c*.08,Y(y*CELL)+c*.08,c*.84,c*.84)}else g.fillRect(X(x*CELL),Y(y*CELL),c+.5,c+.5)}}
+  // stock totes still on their shelves (from world stock): fill level
+  // arms
+  const tN=now();
+  M.cells.forEach((a,i)=>{if(!a)return;const A=S.arms[i];const busy=A&&A.last&&tN-A.last.t<2500;
+    g.beginPath();g.arc(X(a.base[0]),Y(a.base[1]),c*.55,0,7);g.fillStyle=busy?(A.last.ok?'#38d48a':'#ff5a47'):'#2b3557';g.fill();
+    g.fillStyle='#e6e9f4';g.font=`600 ${Math.max(10,c*.6)}px system-ui`;g.textAlign='left';g.fillText('arm '+i,X(a.order[0])+c*.8,Y(a.order[1])+c*.3)});
+  // labels
+  g.font=`600 ${Math.max(11,c*.7)}px system-ui`;g.fillStyle='#8d96b3';g.textAlign='left';
+  if(M.outs&&M.outs[0])g.fillText('outbound',X(M.outs[0][0])-c*5,Y(M.outs[0][1])+c*1.6);
+  if(M.manual)g.fillText('problem shelf',X(M.manual[0])-c*3,Y(M.manual[1])-c*2.2);
+  // problem shelf totes
+  for(const e of S.shelf.values()){g.fillStyle='#ff5a47';g.fillRect(X(e.x)-c*.35,Y(e.y)-c*.35,c*.7,c*.7)}
+  // routes
+  for(const [id,rt] of S.routes){const age=tN-rt.t;if(age>5000){S.routes.delete(id);continue}const r=S.robots.get(id);if(!rt.p||rt.p.length<2)continue;
+    g.strokeStyle=`rgba(157,179,255,${0.55*(1-age/5000)})`;g.lineWidth=Math.max(1,c*.12);g.beginPath();rt.p.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.stroke()}
+  // selected robot route
+  // person
+  if(S.person&&tN-S.person.t<3000){const p=S.person;g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;g.beginPath();g.arc(X(p.x),Y(p.y),p.stop*sc,0,7);g.stroke();
+    g.fillStyle='#fff';g.beginPath();g.arc(X(p.x),Y(p.y),c*.45,0,7);g.fill();g.fillStyle='#0a0d18';g.font=`600 ${Math.max(10,c*.5)}px system-ui`;g.textAlign='center';g.fillText('P',X(p.x),Y(p.y)+c*.18)}
+  // robots
+  for(const r of S.robots.values()){const px=X(r.x),py=Y(r.y),rad=c*.42;
+    g.beginPath();g.arc(px,py,rad,0,7);g.fillStyle=jobColor(r);g.fill();
+    if(r.id===sel){g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(px,py,rad+3,0,7);g.stroke()}
+    const hx=Math.cos(r.h)*(r.rev?-1:1),hy=Math.sin(r.h)*(r.rev?-1:1);g.strokeStyle='#0a0d18';g.lineWidth=Math.max(1,c*.1);g.beginPath();g.moveTo(px,py);g.lineTo(px+Math.cos(r.h)*rad,py+Math.sin(r.h)*rad);g.stroke();
+    if(r.tote){g.fillStyle=r.tote>=5000?'#f1d7ff':'#d6e0ff';g.fillRect(px-rad*.45,py-rad*.45,rad*.9,rad*.9)}}
+}
+let sel=null;
+function robotAt(ev){const b=cv.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=null,bd=1e9;
+  for(const r of S.robots.values()){const d=Math.hypot(X(r.x)-mx,Y(r.y)-my);if(d<bd){bd=d;best=r}}return bd<Math.max(10,CELL*sc)?best:null}
+const STN=['parked','driving','loading/unloading','waiting','charging','down','stopped for a person'];
+function robotLine(r){const t=r.tote>=5000?`order tote ${r.tote}`:r.tote?`stock tote ${r.tote}`:'no tote';const why=r.why?` (${r.why})`:'';return `robot ${r.id}: ${STN[r.st]||r.st}${why}, ${t}${r.rev?', backing out':''}`}
+cv.addEventListener('mousemove',ev=>{const r=robotAt(ev);const tip=$('tip');if(!r){tip.style.display='none';return}
+  const tr=(S.traces.get(r.id)||[]).slice(-1)[0];tip.innerHTML=`<b>${esc(robotLine(r))}</b>${tr?'<br>'+esc(tr.why):''}`;tip.style.display='block';
+  const b=cv.getBoundingClientRect();tip.style.left=Math.min(ev.clientX-b.left+14,b.width-330)+'px';tip.style.top=(ev.clientY-b.top+40)+'px'});
+cv.addEventListener('mouseleave',()=>$('tip').style.display='none');
+cv.addEventListener('click',ev=>{const r=robotAt(ev);sel=r?r.id:null;renderCard()});
+function renderCard(){const card=$('robotcard');if(sel===null){card.style.display='none';return}const r=S.robots.get(sel);if(!r){card.style.display='none';return}
+  const tr=(S.traces.get(sel)||[]).slice().reverse();
+  card.innerHTML=`<span class="x" id="cx">close ✕</span><h3>Robot ${sel}</h3><p><b>${esc(robotLine(r))}</b></p><p>Its story, newest first:</p>`+(tr.map(t=>`<p><b>${t.t}</b> ${esc(t.why)}</p>`).join('')||'<p>No decisions about it yet.</p>');
+  card.style.display='block';$('cx').onclick=()=>{sel=null;renderCard()}}
+// ---------- tables ----------
+function armRows(){const M=S.map;let h='';
+  for(let i=0;i<M.cells.length;i++){const a=M.cells[i];if(!a)continue;const A=armOf(i);
+    // robot at the bin dock and queue: robots on the dock row, up to 4 m before it
+    let dock=null,q=0;for(const r of S.robots.values()){const dy=Math.abs(r.y-a.bin[1]);if(dy<.2){const dx=a.bin[0]-r.x;if(Math.abs(dx)<.2&&r.tote&&r.tote<5000)dock=r;else if(dx>.3&&dx<4.2&&r.tote&&r.tote<5000)q++}}
+    let ord=null;for(const r of S.robots.values())if(Math.abs(r.y-a.order[1])<.2&&Math.abs(r.x-a.order[0])<.2&&r.tote>=5000)ord=r;
+    const L=A.last;const ago=L?Math.round((now()-L.t)/1000):null;
+    h+=`<tr><td>arm ${i}</td><td>${dock?`robot ${dock.id}, tote ${dock.tote}`:'<span style="color:var(--mute)">empty</span>'}</td><td class="n">${q}</td>`+
+      `<td>${L?`<span style="color:${L.ok?'var(--ok)':'var(--bad)'}">${L.ok?'picked':'missed'}</span> ${esc(skuName(L.sku))} · ${ago}s ago`:'–'}</td>`+
+      `<td class="n">${A.picks} / ${A.fails}</td><td>${ord?`tote ${ord.tote}`:'<span style="color:var(--mute)">none</span>'}</td><td>${esc(A.skill||'built-in')}</td></tr>`}
+  $('arms').innerHTML=h||'<tr><td colspan="7" class="empty">waiting for the arms…</td></tr>'}
+const LT=['orders','problems','agents'];let ltab='orders';
+$('ltabs').innerHTML=LT.map(t=>`<button data-t="${t}" class="${t==='orders'?'on':''}">${t}</button>`).join('');
+$('ltabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;ltab=t;[...$('ltabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderLow()};
+function renderLow(){const b=$('lowbody');$('lowtitle').textContent=ltab==='orders'?'Orders, newest first':ltab==='problems'?'Problem shelf':'Agents at work';
+  if(ltab==='orders'){const ids=S.orderList.slice(-60).reverse();
+    b.innerHTML='<table><thead><tr><th>Order</th><th>Lines</th><th>State</th></tr></thead><tbody>'+ids.map(id=>{const o=S.orders.get(id);if(!o)return'';const done=o.lines.filter(l=>l.st==='done').length;
+      return `<tr><td>${id}</td><td style="white-space:normal">${o.lines.map(l=>`<span class="chip ${l.st==='done'?'d':l.st==='go'?'a':l.st==='x'?'x':''}">${esc(String(l.name).replace(/_/g,' '))}</span>`).join('')}</td><td>${o.ship?'<span style="color:var(--ok)">shipped</span>':done+' of '+o.lines.length+' picked'}</td></tr>`}).join('')+'</tbody></table>'}
+  else if(ltab==='problems'){const sh=[...S.shelf.values()].reverse();
+    b.innerHTML=(sh.length?'<table><thead><tr><th>Tote</th><th>Item</th><th>Failed at</th><th>Order</th></tr></thead><tbody>'+sh.map(e=>`<tr><td>${e.tote}</td><td>${esc((e.kind||'').replace(/_/g,' '))}</td><td>arm ${e.arm}</td><td>${e.order}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">The problem shelf is empty.</div>')}
+  else{const cs=[...S.cases.values()].reverse();const ss=S.says.slice(-30).reverse();
+    b.innerHTML=(cs.length?'<table><thead><tr><th>Case</th><th>Stage</th><th>Result</th></tr></thead><tbody>'+cs.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.stage||'')}${c.try?' · try '+c.try:''}</td><td style="white-space:normal">${c.pass===undefined?'':c.pass?'<span style="color:var(--ok)">passed</span> ':'<span style="color:var(--bad)">failed</span> '}${esc(c.why||'')}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">No agent case open.</div>')+
+      (ss.length?'<table><tbody>'+ss.map(s=>`<tr><td>${s.t}</td><td>${esc(s.role||'')}</td><td style="white-space:normal">${esc(s.text||'')}</td></tr>`).join('')+'</tbody></table>':'')}}
+function kpis(){const m=S.metric,s=S.safety;let busy=0,stuck=0;for(const r of S.robots.values()){if(r.st!==0||r.tote)busy++;if(r.why&&r.why!=='')stuck++}
+  $('kRate').textContent=m.lines_per_hour!==undefined?(m.lines_per_hour/60).toFixed(0):'–';$('kLines').textContent=m.lines_done??'–';$('kOrders').textContent=m.orders_done??'–';
+  $('kWait').textContent=m.lines_pending??'–';$('kBusy').textContent=S.robots.size?`${busy} of ${S.robots.size}`:'–';$('kStuck').textContent=S.robots.size?stuck:'–';
+  $('kShelf').textContent=S.shelf.size;$('kSafe').textContent=s.contacts!==undefined?`${s.contacts} · ${(s.min_sep_m||0).toFixed(2)} m`:'–';$('scen').textContent=S.scen?('· '+S.scen.replace(/_/g,' ')):'';
+  if(liveMode)$('conn').textContent='live';}
+function renderAll(){armRows();renderLow();kpis();renderCard();if(feedDirty)renderFeed()}
+function loop(){draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+setInterval(renderAll,1000);
+}
+</script>
+</body></html>

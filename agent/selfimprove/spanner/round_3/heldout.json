@@ -1,0 +1,14 @@
+{
+ "kind": "spanner",
+ "program": "spanner_v3",
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.995,
+ "done_lo": 0.9854,
+ "done_hi": 0.9983,
+ "first_try": 0.645,
+ "tries_per_line": 2.025,
+ "exceptions": 3,
+ "lines_planned_by_skill": 600,
+ "platform": "Linux build of vr_cell, simulated world, motion none, fully automated"
+}

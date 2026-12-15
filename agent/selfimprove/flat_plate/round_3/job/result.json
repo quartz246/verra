@@ -1,0 +1,9 @@
+{
+ "job": "20261213-141502-flat_plate",
+ "kind": "flat_plate",
+ "name": "flat_plate_v2",
+ "seconds": 82,
+ "gate_runs": 1,
+ "passed": false,
+ "final": "I stopped after 1 of 6 gate runs because this gate can't be passed for this item. The current program already does as well as any program could.\n\n1. **What the item needed:** the plates are only 4 mm thick, so the built-in chooser can't find their edges. They need a suction cup at the centre of a plate on the top layer, and `current_skill.c` already does exactly that. In the field it finished all 60 lines, every one on the first try (1.00 tries per line, no misses).\n2. **What I did:** I copied `current_skill.c` into `skill.c` unchanged except for the include path, and ran the gate once to measure the control on the gate's own totes. That gave 120 lines each: control done 100%, 1.03 tries per line, 96.7% first try. My copy: done 100%, 1.00 tries per line, 100% first try. No attempts dropped, worst answer 5.5 ms, verdict fail: \"not a clear win\".\n3. **What I learned:** a line can't take fewer than 1 try, so 1.00 is the best possible. A pass needs 10% fewer tries than 1.03, which is about 0.93 or below, or a done rate clearly above the control's 100%. Neither is possible. Even the 1.00 vs 1.03 gap isn't a real improvement: my file is effectively the same code, and the difference is 4 extra tries in 120 on the control side, which is noise. More runs could only get lucky, so I didn't spend them.\n\nThe task says lines still fail or take too many tries on this item, but neither the field data nor the gate shows that. Two things would make this job meaningful: harder test totes (tilted or overlapping plates, lower layers) or a different item that actually fails, or a pass rule that allows \"equal\" when the control is already perfect. `skill.c` is left as that near-copy and is not worth deploying, since it changes nothing."
+}

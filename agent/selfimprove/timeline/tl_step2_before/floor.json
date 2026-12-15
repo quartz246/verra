@@ -1,0 +1,119 @@
+{
+ "name": "tl_step2_before",
+ "kinds": [
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "brake_pad",
+  "small_casting",
+  "wiring_harness",
+  "shaft",
+  "heavy_sack",
+  "parts_bag"
+ ],
+ "programs": {
+  "shaft": "shaft_v6",
+  "heavy_sack": "heavy_sack_v2"
+ },
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.91,
+ "done_lo": 0.8844,
+ "done_hi": 0.9304,
+ "first_try": 0.7767,
+ "exceptions": 54,
+ "per_kind": {
+  "shaft": {
+   "lines": 39,
+   "ok": 39,
+   "first": 36,
+   "by_skill": 39,
+   "done": 1.0,
+   "done_lo": 0.9103,
+   "done_hi": 1.0
+  },
+  "sensor_module": {
+   "lines": 75,
+   "ok": 75,
+   "first": 74,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9513,
+   "done_hi": 1.0
+  },
+  "bracket": {
+   "lines": 72,
+   "ok": 72,
+   "first": 71,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9493,
+   "done_hi": 1.0
+  },
+  "parts_bag": {
+   "lines": 66,
+   "ok": 23,
+   "first": 4,
+   "by_skill": 0,
+   "done": 0.3485,
+   "done_lo": 0.2448,
+   "done_hi": 0.4689
+  },
+  "hose_coil": {
+   "lines": 51,
+   "ok": 51,
+   "first": 50,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.93,
+   "done_hi": 1.0
+  },
+  "bolt_box": {
+   "lines": 111,
+   "ok": 111,
+   "first": 110,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9665,
+   "done_hi": 1.0
+  },
+  "brake_pad": {
+   "lines": 60,
+   "ok": 60,
+   "first": 59,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9398,
+   "done_hi": 1.0
+  },
+  "heavy_sack": {
+   "lines": 39,
+   "ok": 28,
+   "first": 11,
+   "by_skill": 39,
+   "done": 0.7179,
+   "done_lo": 0.5622,
+   "done_hi": 0.8346
+  },
+  "wiring_harness": {
+   "lines": 36,
+   "ok": 36,
+   "first": 2,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.9036,
+   "done_hi": 1.0
+  },
+  "small_casting": {
+   "lines": 51,
+   "ok": 51,
+   "first": 49,
+   "by_skill": 0,
+   "done": 1.0,
+   "done_lo": 0.93,
+   "done_hi": 1.0
+  }
+ },
+ "platform": "Linux build of vr_cell, simulated world, 3 cells, net chooser, motion none, fully automated"
+}

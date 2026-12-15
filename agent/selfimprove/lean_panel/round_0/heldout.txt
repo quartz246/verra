@@ -1,0 +1,1 @@
+lean_panel builtin held-out 101,102,103: 600 lines, done 92.7% [90.3, 94.5], first try 39.3%, 2.74 tries/line, 44 exceptions (skill planned 0 lines)

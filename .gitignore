@@ -1,0 +1,22 @@
+# recordings, builds, VM images, datasets and licensed third-party code stay out of the repo
+runs/
+runs_pi/
+runs_dev/
+build/
+vm/
+internal/
+third_party/
+slices/
+old_runs/
+logs/
+__pycache__/
+*.bak*
+*.jsonl
+*.vmdk
+*.so
+*.npz
+*.f32
+*.log
+*.pid
+*.prev
+hub/tmp/

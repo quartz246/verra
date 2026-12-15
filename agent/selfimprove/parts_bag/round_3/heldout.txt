@@ -1,0 +1,1 @@
+parts_bag parts_bag_v2 held-out 101,102,103: 600 lines, done 66.0% [62.1, 69.7], first try 35.7%, 6.16 tries/line, 204 exceptions (skill planned 600 lines)

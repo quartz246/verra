@@ -1,0 +1,1 @@
+flat_plate flat_plate_v1 held-out 101,102,103: 600 lines, done 100.0% [99.4, 100.0], first try 97.8%, 1.02 tries/line, 0 exceptions (skill planned 600 lines)

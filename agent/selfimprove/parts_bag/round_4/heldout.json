@@ -1,0 +1,14 @@
+{
+ "kind": "parts_bag",
+ "program": "parts_bag_v3",
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.655,
+ "done_lo": 0.6161,
+ "done_hi": 0.6919,
+ "first_try": 0.3783,
+ "tries_per_line": 3.925,
+ "exceptions": 207,
+ "lines_planned_by_skill": 600,
+ "platform": "Linux build of vr_cell, simulated world, motion none, fully automated"
+}

@@ -1,0 +1,30 @@
+{
+ "name": "tl_step5_before",
+ "about": "timeline floor: car_factory goods plus new kinds, SKUs round-robin over 13 kinds",
+ "skus": [
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "brake_pad",
+  "small_casting",
+  "wiring_harness",
+  "shaft",
+  "heavy_sack",
+  "parts_bag",
+  "flat_plate",
+  "spanner",
+  "lean_panel",
+  "bracket",
+  "bolt_box",
+  "sensor_module",
+  "hose_coil",
+  "brake_pad",
+  "small_casting",
+  "wiring_harness",
+  "shaft",
+  "heavy_sack",
+  "parts_bag",
+  "flat_plate"
+ ]
+}

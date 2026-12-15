@@ -1,0 +1,169 @@
+{
+ "note": "Fast simulated eight-hour shifts, development build, not the QNX floor. Same seeds in every generation.",
+ "generations": [
+  {
+   "gen": 0,
+   "dir": "gen0e",
+   "lines": {
+    "mean": 16450.45,
+    "ci95": 90.7
+   },
+   "shelf": {
+    "mean": 506.3,
+    "ci95": 18.67
+   },
+   "shelf_by_kind": {
+    "bolt_box": {
+     "mean": 0.05,
+     "ci95": 0.1
+    },
+    "bracket": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "brake_pad": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "hose_coil": {
+     "mean": 0.25,
+     "ci95": 0.19
+    },
+    "lean_panel": {
+     "mean": 174.95,
+     "ci95": 15.75
+    },
+    "parts_bag": {
+     "mean": 206.9,
+     "ci95": 3.7
+    },
+    "sensor_module": {
+     "mean": 0.05,
+     "ci95": 0.1
+    },
+    "shaft": {
+     "mean": 86.7,
+     "ci95": 8.39
+    },
+    "small_casting": {
+     "mean": 0.3,
+     "ci95": 0.25
+    },
+    "spanner": {
+     "mean": 34.95,
+     "ci95": 5.67
+    },
+    "wiring_harness": {
+     "mean": 2.15,
+     "ci95": 0.59
+    }
+   },
+   "orders": {
+    "mean": 5966.45,
+    "ci95": 82.1
+   },
+   "contacts": {
+    "mean": 0.0,
+    "ci95": 0.0
+   },
+   "kept": [],
+   "dropped": [],
+   "programs": {},
+   "seeds": "1-20",
+   "hours": 8,
+   "shifts": 20
+  },
+  {
+   "gen": 1,
+   "dir": null,
+   "lines": {
+    "mean": 16450.45,
+    "ci95": 90.7
+   },
+   "shelf": {
+    "mean": 506.3,
+    "ci95": 18.67
+   },
+   "shelf_by_kind": {
+    "bolt_box": {
+     "mean": 0.05,
+     "ci95": 0.1
+    },
+    "bracket": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "brake_pad": {
+     "mean": 0.0,
+     "ci95": 0.0
+    },
+    "hose_coil": {
+     "mean": 0.25,
+     "ci95": 0.19
+    },
+    "lean_panel": {
+     "mean": 174.95,
+     "ci95": 15.75
+    },
+    "parts_bag": {
+     "mean": 206.9,
+     "ci95": 3.7
+    },
+    "sensor_module": {
+     "mean": 0.05,
+     "ci95": 0.1
+    },
+    "shaft": {
+     "mean": 86.7,
+     "ci95": 8.39
+    },
+    "small_casting": {
+     "mean": 0.3,
+     "ci95": 0.25
+    },
+    "spanner": {
+     "mean": 34.95,
+     "ci95": 5.67
+    },
+    "wiring_harness": {
+     "mean": 2.15,
+     "ci95": 0.59
+    }
+   },
+   "orders": {
+    "mean": 5966.45,
+    "ci95": 82.1
+   },
+   "contacts": {
+    "mean": 0.0,
+    "ci95": 0.0
+   },
+   "kept": [],
+   "dropped": [
+    {
+     "type": "program",
+     "kind": "parts_bag",
+     "name": "parts_bag_g1",
+     "why": "problem-shelf lines of parts_bag per shift: -1.67 (same); finished lines: -101.5 (same); agents' gate: done 58% vs 40%, tries per line 4.49 vs 4.76, exceptions 50 vs 72"
+    },
+    {
+     "type": "program",
+     "kind": "lean_panel",
+     "name": "lean_panel_g1",
+     "why": "the agents did not get a program through their own gate and review"
+    },
+    {
+     "type": "program",
+     "kind": "shaft",
+     "name": "shaft_g1",
+     "why": "the agents did not get a program through their own gate and review"
+    }
+   ],
+   "programs": {},
+   "seeds": "1-20",
+   "hours": 8,
+   "shifts": 20,
+   "note": "no change kept; same floor as the generation before"
+  }
+ ]
+}

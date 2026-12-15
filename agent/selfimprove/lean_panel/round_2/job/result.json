@@ -1,0 +1,13 @@
+{
+ "job": "20261213-145615-lean_panel",
+ "kind": "lean_panel",
+ "name": "lean_panel_v2",
+ "seconds": 353,
+ "gate_runs": 4,
+ "passed": true,
+ "final": "Gate run 4 of 6 passed. One rule I bent: `skill.c` is 174 lines, a bit over the \"about 150\" in TASK.md.\n\n**What the item needed:** a leaning panel can only be held by the fingers on its narrow top edge, at the middle of that edge, or it twists out. `current_skill.c` scored the built-in finger pairs (which can land anywhere on the edge) above its own centred grips, so first tries were often off-centre. After a miss, it kept trying weak spots near the first one.\n\n**What `skill.c` does:** it follows each top edge both ways to its real corners and grips across the sheet at the middle, shifted for a tilted edge. Those grips go first; panels lying flat get the cup at their centre, and the built-in grips come last. After two misses it stirs the tote and re-plans on a fresh camera view, instead of working through a long list of weak retries.\n\n**Passing run:** done 100% vs 98% for the control, 1.45 vs 1.82 tries per line (20% fewer), first try 77.5% vs 70%, 0 vs 3 exceptions, no attempts dropped, slowest answer 8.6 ms.\n\nRun 1 didn't build: the cell's compiler treats warnings as errors and rejected an `if` and a `while` packed onto one line. In run 2, putting centred grips first raised the first-try rate, but lines ran out of fallbacks and failed (92% done). In run 3, adding more fallbacks fixed the done rate, but tries per line went up (1.89 vs 1.86). Stirring early is what got tries per line down.",
+ "deployed": true,
+ "sha256": "996bb719fe9043189d659e8aeda9ca33c3f71ac4dcc5ec74970d63e010b7325d",
+ "lines": 174,
+ "build_tail": "BUILT\n"
+}

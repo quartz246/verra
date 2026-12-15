@@ -1,0 +1,13 @@
+{
+ "job": "20261213-125512-polybag",
+ "kind": "polybag",
+ "name": "polybag_v4",
+ "seconds": 784,
+ "gate_runs": 6,
+ "passed": true,
+ "final": "**What the item needed:** Suction rarely seals on the wrinkled, porous film (28% in the field), while fingers hold about 55\u201370%. The 6\u201310-try lines were long runs of failed suction on flat bags, plus finger grasps clamped at the height ceiling (2 of 14 held).\n\n**What `skill.c` does:** On the first plan it tries only the current program's finger grasps (up to 3), skipping any that would be clamped at the ceiling, then stirs the tote. Stirring bunches flat bags up for the fingers. After the stir it uses the current program's full list: fingers, flat-spot suction, then the built-in's own candidates.\n\n**Passing run (gate run 6 of 6):** `VERDICT pass` with done 100% vs 98.3%, 2.15 vs 2.41 tries per line (10.8% fewer), 0 vs 2 exceptions, no attempts dropped, plans answered in at most 11 ms.\n\nThe margin is thin. The control's tries per line ranged from 2.11 to 2.41 across my six runs, and the same approach without the ceiling filter scored only 5% better in run 5. Treat this as a modest improvement, not a large one.\n\n- **Changes that hurt:** My own finger scoring and reach filter cost about 5 points of first-try rate in every run. Run 3's denser suction search was the worst: it ran close to the 50 ms limit and gave 4.23 tries per line.\n- **Leftover file:** I left an unused `tools/map.c` in the job folder; compiling wasn't permitted here, so it was never run.",
+ "deployed": true,
+ "sha256": "b3451fc9d93416c62945655a9a66dc259282b87eb2c538f554dedaeb6ccd32bb",
+ "lines": 146,
+ "build_tail": "BUILT\n"
+}

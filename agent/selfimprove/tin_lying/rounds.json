@@ -1,0 +1,46 @@
+[
+ {
+  "round": 0,
+  "program": "builtin",
+  "gate": "none",
+  "done": 0.9867,
+  "done_lo": 0.9739,
+  "done_hi": 0.9932,
+  "first_try": 0.6567,
+  "tries_per_line": 1.617,
+  "exceptions": 8,
+  "agent_s": 0,
+  "gate_runs": 0,
+  "loc": 0
+ },
+ {
+  "round": 1,
+  "program": "builtin",
+  "gate": "fail",
+  "done": 0.9867,
+  "done_lo": 0.9739,
+  "done_hi": 0.9932,
+  "first_try": 0.6567,
+  "tries_per_line": 1.617,
+  "exceptions": 8,
+  "agent_s": 552,
+  "gate_runs": 6,
+  "loc": 0,
+  "job": "20261213-124829-tin_lying"
+ },
+ {
+  "round": 2,
+  "program": "builtin",
+  "gate": "fail",
+  "done": 0.9867,
+  "done_lo": 0.9739,
+  "done_hi": 0.9932,
+  "first_try": 0.6567,
+  "tries_per_line": 1.617,
+  "exceptions": 8,
+  "agent_s": 488,
+  "gate_runs": 6,
+  "loc": 0,
+  "job": "20261213-125809-tin_lying"
+ }
+]

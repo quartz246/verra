@@ -1,0 +1,13 @@
+{
+ "job": "20261213-142931-parts_bag",
+ "kind": "parts_bag",
+ "name": "parts_bag_v1",
+ "seconds": 250,
+ "gate_runs": 2,
+ "passed": true,
+ "final": "Gate run 2 of 6 passed (`VERDICT pass`), so I stopped there. Run 1 never got tested: it failed to build because of a compiler warning that is treated as an error.\n\n**What the item needed:** Suction mostly fails on these bags because the cloth is porous, the end holding the parts is lumpy, and the flat light end peels away from the heavy end. In the field data suction held 10 of 271 tries (about 4%) and the fingers held 7 of 38 (about 18%). The bag needs to be gripped across its heavy, thick end, so the weight sits on the line between the fingers.\n**What my skill does:** It looks for raised lumps in the height map (the parts end of a bag), higher bags first. At each lump it finds the narrowest direction between 25 and 92 mm that has free room for both fingers, and grips 22 mm below the top. As a fallback it uses suction on the smoothest spot within 3 cm of a lump, pressing 10 mm and waiting 1.2 s, then the built-in's own candidates. It picks the order between fingers and suction from how often each has actually held in the cell's recent log.\n**Numbers (run 2):** 49.2% of lines done [40.4\u201358.0] vs 32.5% for the built-in, 61 exceptions vs 81, 0 attempts dropped, slowest answer 6.04 ms against a 25 ms budget.\n\nThe pass comes from the done rate only: the skill's lower bound (40.4%) beats the built-in's 32.5%. It actually uses more tries per line, 8.71 vs 4.89, and first-try success is about the same (10.8% vs 8.3%). So it finishes more lines but spends more arm time on each one; making the first finger attempt land more often would be the next thing to improve.",
+ "deployed": true,
+ "sha256": "7b3b794cf1e12ceb363bbe8daa7d76d84835b4f2e98ebf158c8232b6391de9dc",
+ "lines": 124,
+ "build_tail": "BUILT\n"
+}

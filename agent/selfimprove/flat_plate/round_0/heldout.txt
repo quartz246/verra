@@ -1,0 +1,1 @@
+flat_plate builtin held-out 101,102,103: 600 lines, done 36.3% [32.6, 40.3], first try 35.5%, 0.40 tries/line, 382 exceptions (skill planned 0 lines)

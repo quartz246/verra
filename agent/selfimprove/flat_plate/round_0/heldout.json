@@ -1,0 +1,14 @@
+{
+ "kind": "flat_plate",
+ "program": "builtin",
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.3633,
+ "done_lo": 0.3258,
+ "done_hi": 0.4026,
+ "first_try": 0.355,
+ "tries_per_line": 0.395,
+ "exceptions": 382,
+ "lines_planned_by_skill": 0,
+ "platform": "Linux build of vr_cell, simulated world, motion none, fully automated"
+}

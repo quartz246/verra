@@ -1,0 +1,1 @@
+spanner spanner_v1 held-out 101,102,103: 600 lines, done 98.2% [96.7, 99.0], first try 8.5%, 3.60 tries/line, 11 exceptions (skill planned 600 lines)

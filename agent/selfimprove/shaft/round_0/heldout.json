@@ -1,0 +1,14 @@
+{
+ "kind": "shaft",
+ "program": "builtin",
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.8683,
+ "done_lo": 0.8389,
+ "done_hi": 0.8931,
+ "first_try": 0.255,
+ "tries_per_line": 2.85,
+ "exceptions": 79,
+ "lines_planned_by_skill": 0,
+ "platform": "Linux build of vr_cell, simulated world, motion none, fully automated"
+}

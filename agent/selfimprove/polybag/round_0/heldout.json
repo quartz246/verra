@@ -1,0 +1,14 @@
+{
+ "kind": "polybag",
+ "program": "builtin",
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.92,
+ "done_lo": 0.8955,
+ "done_hi": 0.9391,
+ "first_try": 0.365,
+ "tries_per_line": 2.497,
+ "exceptions": 48,
+ "lines_planned_by_skill": 0,
+ "platform": "Linux build of vr_cell, simulated world, motion none, fully automated"
+}

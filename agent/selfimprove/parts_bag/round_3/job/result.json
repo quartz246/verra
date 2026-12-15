@@ -1,0 +1,13 @@
+{
+ "job": "20261213-143622-parts_bag",
+ "kind": "parts_bag",
+ "name": "parts_bag_v2",
+ "seconds": 168,
+ "gate_runs": 1,
+ "passed": true,
+ "final": "It passed on the first gate run (1 of 6 used), so I've stopped.\n\n**What the item needed:** a finger grip across the whole parts lump. In the field log, every finger try with an opening under about 65 mm missed (it caught a wrinkle, not the lump). Openings of 75 to 110 mm held about 35% of the time, while suction on the porous cloth held 6% (19 of 328). The old program rejected most finger grasps and spent most of its tries on suction.\n\n**What my skill does:** `skill.c` looks for the lumps and only grips across ones 58 to 94 mm wide, trying more angles and three fingertip depths so more lumps qualify. It ranks the highest lumps and widths near 80 mm first, then the cell's own wide finger grasps, and uses suction only as a last backup. If no finger grasp exists on a fresh frame, it stirs the tote first.\n\n**Numbers (gate run 1):** done 73.3% vs 50.0% for the current program, tries per line 4.91 vs 8.32 (41% fewer), first-try success 47.5% vs 15.0%, exceptions 32 vs 60. The cell dropped none of my attempts, and the slowest answer took 4.4 ms against a 25 ms budget.",
+ "deployed": true,
+ "sha256": "3e3343faa6606cf85bd3e068fd7f15851469bed3aa8ece8e3f96874746fa2f62",
+ "lines": 125,
+ "build_tail": "BUILT\n"
+}

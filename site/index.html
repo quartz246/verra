@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verra - one QNX brain runs the warehouse</title>
+<meta name="description" content="Live: a warehouse of mobile robots and picking cells run by one QNX brain. Send an order, kill a robot, answer a robot that asks for help.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7"/><path d="M9 10l7 13 7-13"/></svg>
+    <div>
+      <div class="name">VERRA</div>
+      <div class="tag">The warehouse that fixes itself. Powered by QNX.</div>
+    </div>
+  </div>
+  <nav class="modes" id="modes" aria-label="Views">
+    <button type="button" data-m="watch" class="sel">Watch</button><button type="button" data-m="analyze">Analyze</button><button type="button" data-m="engineer">Engineer</button><button type="button" data-m="brain">Brain</button><button type="button" data-m="agents">Agents</button>
+  </nav>
+  <div class="pills">
+    <span id="mode" class="pill mode">connecting</span>
+    <span id="target" class="pill target" title="Where the control software you are watching runs">waiting for the brain</span>
+    
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<div id="notice" class="banner notice" hidden></div>
+
+<main id="modes-main">
+<section class="mode" id="m-watch">
+  <div class="watch-grid">
+    <div class="watch-main">
+<section class="card floor-card">
+    <div class="card-head">
+      <h2>The floor <span class="seg view" id="view"><button type="button" data-v="2d">2D</button><button type="button" data-v="iso">2.5D</button><button type="button" data-v="3d">3D</button></span></h2>
+      <div class="legend">
+        <span><i class="sw s1"></i>moving</span><span><i class="sw s2"></i>loading</span><span><i class="sw s3"></i>at a cell</span>
+        <span><i class="sw s6"></i>stopped for a person</span><span><i class="sw s5"></i>down</span>
+      </div>
+    </div>
+    <div class="floor-wrap"><canvas id="floor" aria-label="Live map of the warehouse floor"></canvas>
+      <div id="gl-wrap" class="gl-wrap" hidden></div>
+      <div class="reset-banner" id="reset-banner" hidden></div>
+      <div class="tote-card" id="tote-card" hidden><div class="tc-head"><b id="tc-title">Tote</b><span><button type="button" id="tc-an" class="btn small" title="Open this tote on the Analyze page, its events only">Analyze</button> <button type="button" id="tc-close" class="btn small">Close</button></span></div><p id="tc-sub"></p><canvas id="tc-cam"></canvas><p class="tc-list" id="tc-list"></p></div>
+      <div id="dir-caption" class="dir-caption" hidden></div>
+      <div class="story-over"><div class="story-caption" id="story-caption">Waiting for the next order</div><div class="shoplist" id="shoplist" hidden></div></div>
+      <div class="iso-tools" id="gl-tools" hidden><span id="gl-fps" class="glfps"></span><label class="glq">Picture <select id="gl-q" aria-label="Picture quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label><span id="gl-qfps" class="glfps"></span><button type="button" id="gl-home" title="Back to the whole floor">&#x2302;</button></div>
+      <div class="iso-tools" id="iso-tools" hidden>
+        <button type="button" id="rot-l" title="Turn the view">&#x21BA;</button><button type="button" id="rot-r" title="Turn the view">&#x21BB;</button>
+        <button type="button" id="zoom-in" title="Zoom in">+</button><button type="button" id="zoom-out" title="Zoom out">&minus;</button>
+      </div>
+      <div id="floor-empty" class="floor-empty">Waiting for the brain to start - the floor appears here as soon as it sends its map.</div>
+    </div>
+    <div class="presets-row"><button type="button" id="director" class="dirbtn" title="When you are just watching, the camera goes to where work is happening">Director: off</button><div class="presets" id="presets" aria-label="Camera presets"></div></div>
+    <div class="floor-foot">
+      <span id="sel">Tap a robot to select it.</span>
+      <span id="age" class="age"></span>
+    </div>
+  </section>
+      <div class="watch-actions">
+        <button type="button" class="btn primary" id="s-order">Send an order</button>
+        <button type="button" class="btn danger" id="w-kill">Stop a robot</button>
+        <button type="button" class="btn" id="w-person">Walk onto the floor</button>
+        <button type="button" class="btn primary" id="w-start" hidden title="Robots leave parking and the floor starts work">Start work</button>
+        <button type="button" class="btn" id="w-reset" hidden title="All robots drive back to parking and the floor starts again">Start over</button>
+        <span id="w-toast" class="toast"></span>
+      </div>
+      <div class="truth" id="truth">
+  <span id="truth-target">Real QNX control software</span> · simulated robots, items and physics
+</div>
+    </div>
+    <aside class="watch-rail">
+      <div class="qnx-strip"><div class="qs-t" id="r-plat">Waiting for the brain</div><div class="qs-c" id="r-qnx">-</div></div>
+      <div class="rail-num"><div class="rv" id="s-shipped">-</div><div class="rl">orders shipped</div></div>
+      <div class="rail-num"><div class="rv" id="s-iph">-</div><div class="rl">items picked per hour</div></div>
+      <div class="rail-num"><div class="rv" id="r-robots">-</div><div class="rl">robots working</div></div>
+      <div class="rail-num"><div class="rv" id="r-problem">-</div><div class="rl">items no robot could pick</div></div>
+      <ol class="steps">
+    <li class="step" id="step1"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="4" y="6" width="22" height="12" rx="2" class="i-shelf"/><rect x="4" y="22" width="22" height="12" rx="2" class="i-shelf"/>
+      <rect x="34" y="20" width="24" height="12" rx="3" class="i-bot"/><rect x="38" y="10" width="16" height="10" rx="2" class="i-tote"/><circle cx="40" cy="34" r="3" class="i-dark"/><circle cx="52" cy="34" r="3" class="i-dark"/></svg>
+      <div><div class="st-t">1. A robot fetches a tote of one product</div><div class="st-c"><span id="s-fetched">-</span> totes fetched</div></div></li>
+    <li class="step" id="step2"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="8" y="30" width="10" height="6" class="i-dark"/><path d="M13 30 L20 12 L40 8" class="i-arm"/><path d="M40 8 L40 16" class="i-arm2"/>
+      <rect x="36" y="16" width="8" height="6" class="i-item"/><rect x="40" y="26" width="20" height="10" rx="2" class="i-tote2"/></svg>
+      <div><div class="st-t">2. An arm picks one item into the order</div><div class="st-c"><span id="s-picked">-</span> items picked</div></div></li>
+    <li class="step" id="step3"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="24" width="30" height="6" class="i-dark"/><rect x="8" y="14" width="16" height="10" rx="2" class="i-tote2"/>
+      <rect x="36" y="8" width="20" height="22" rx="2" class="i-truck"/><rect x="56" y="16" width="6" height="14" rx="1" class="i-truck"/><circle cx="42" cy="32" r="3" class="i-dark"/><circle cx="56" cy="32" r="3" class="i-dark"/></svg>
+      <div><div class="st-t">3. The finished order ships</div><div class="st-c"><span id="s-shipped2">-</span> orders shipped</div></div></li>
+  </ol>
+<section class="card help-card" id="help-card" hidden>
+    <div class="card-head"><h2 id="help-title">A robot asks for help</h2><span id="help-timer" class="timer"></span></div>
+    <p class="help-text" id="help-text">The cell could not find a grasp it trusts. Tap where it should pick (the camera's height map; brighter = higher).</p>
+    <div class="help-wrap"><canvas id="help" aria-label="Camera height map of the tote"></canvas></div>
+    <div class="help-foot"><span><i class="ring guess"></i>the robot's own best guess</span><span><i class="ring you"></i>your answer</span></div>
+  </section>
+    </aside>
+  </div>
+</section>
+
+<section class="mode" id="m-analyze" hidden>
+  <div class="an-head"><h2 id="an-title">Run analysis</h2>
+    <div class="seg an-tabs" role="tablist"><button type="button" class="sel" data-an="run">This run</button><button type="button" data-an="stress" class="internal-only">Stress test</button></div></div>
+  <section class="card lp-card" id="loadproof" hidden><h2 id="lp-title">Our software under load</h2><p class="lp-text" id="lp-text"></p><p class="lp-src" id="lp-src"></p></section>
+  <div class="an-run" id="an-run">
+    <div class="an-figs" id="an-figs">
+      <div class="fig"><b id="fg-thr">-</b><span>items per hour</span></div>
+      <div class="fig"><b id="fg-ord">-</b><span>orders waiting now</span></div>
+      <div class="fig"><b id="fg-safe">-</b><span>closest two robots came</span></div>
+      <div class="fig"><b id="fg-pick">-</b><span>picks held at the first try</span></div>
+    </div>
+    <details class="an-more" open><summary>All charts <span class="note">platform, picking, floor - updating live</span></summary>
+      <h3 class="an-grp">Platform</h3><div class="plots" id="plots"></div>
+      <h3 class="an-grp">Picking</h3><div class="plots" id="plots-pick"></div>
+      <h3 class="an-grp">Floor</h3><div class="plots" id="plots-floor"></div>
+    </details>
+    <section class="card an-log"><div class="card-head"><h2>What happened</h2><span class="note" id="feed-n"></span></div>
+        <div class="chips" id="feed-chips" role="group" aria-label="Show events">
+          <button type="button" class="chip sel" data-f="">All</button><button type="button" class="chip" data-f="prob">Problems</button><button type="button" class="chip" data-f="ord">Orders</button><button type="button" class="chip" data-f="rob">Robots</button><button type="button" class="chip" data-f="arm">Arms and skills</button><button type="button" class="chip" data-f="op">People</button>
+        </div>
+        <div class="feed-sel"><label>Arm <select id="feed-arm"><option value="">all arms</option></select></label><label>Tote <input id="feed-tote" inputmode="numeric" placeholder="e.g. 1038"></label><label>Robot <input id="feed-robot" inputmode="numeric" placeholder="e.g. 27"></label><span class="note">times in UTC</span></div>
+        <input id="feed-filter" class="feed-filter" placeholder="Search the words, e.g. problem shelf" aria-label="Search the event log">
+        <ol id="feed" class="feed"></ol>
+      </section>
+  </div>
+  <div class="stress" id="stress" hidden>
+    <p class="st-q" id="st-q"></p>
+    <div class="st-grid" id="st-panels"></div>
+    <div class="card st-verdict"><div class="card-head"><h2>Verdict by the limits fixed before the test</h2><span><button type="button" class="btn small" id="st-compact" title="Headline chart, verdict and sentence in one screen">One screen</button> <button type="button" class="btn small" id="st-tbl-btn">Show the numbers</button></span></div>
+      <table class="st-vtab" id="st-vtab"></table>
+      <p class="st-summary" id="st-summary"></p>
+      <table class="st-ntab" id="st-ntab" hidden></table>
+      <p class="st-fine" id="st-fine"></p></div>
+  </div>
+</section>
+
+<section class="mode" id="m-agents" hidden>
+  <div class="an-head"><h2>Agents on duty</h2><span class="note">AI agents watch the floor, analyse failures, write a fix, test it, review it and put it on the QNX floor. Live.</span></div>
+  <div id="ag-results"></div>
+  <div class="ag-grid">
+    <aside class="card ag-who"><h3>Agents</h3><ul id="ag-who"></ul><h3 class="ag-h">Cases</h3><ul id="ag-cases"></ul>
+      <details class="ag-bg"><summary>Development test runs (simulation, not the floor)</summary><ul id="ag-bg"></ul></details></aside>
+    <section class="card ag-case" id="ag-case"></section>
+    <section class="card ag-say"><h3>What the agent is doing <span class="note" id="ag-say-who"></span></h3><ol id="ag-say"></ol></section>
+  </div>
+</section>
+<section class="mode" id="m-engineer" hidden>
+<div class="an-head"><h2 id="en-title">Engineer</h2><div class="seg en-tabs" role="tablist"><button type="button" class="sel" data-en="programs">Pick programs</button><button type="button" data-en="selfimprove">Self-improvement</button></div></div>
+<section class="card cells-card" id="cells-card">
+    <div class="card-head"><h2>Picking cells</h2><span class="note">Each arm: the joint layout of the QNX Baby Robot Arm, scaled 6.25x, driven by our own control software. Left: the arm from the side with its stock tote; right: the tote in 3D from the arm's camera data.</span></div>
+    <div class="cells" id="cells"></div>
+  </section>
+<section class="card si-card" id="si" hidden>
+  <h2 class="si-title" id="si-title">Agent-written pick programs</h2>
+  <p class="si-fake" id="si-fake" hidden>TEST DATA - NOT A RESULT</p>
+  <div class="si-chart-box" id="si-learn" hidden><h3>Simulated eight-hour shifts, generation after generation: what the agents fixed <small>(fast simulation, development build, not the QNX floor)</small></h3>
+  <p class="si-fake" id="si-learn-fake" hidden>TEST DATA - NOT A RESULT</p>
+  <p class="si-read">How to read this: each step right is one more generation of the learning loop. The big panel counts order lines that went to the problem shelf in an eight-hour shift (lower is better), the small one the lines finished; bars are 95% ranges over the seeds. Under each generation: what the agents kept.</p>
+  <canvas id="si-learn-c"></canvas><div class="si-learn-list" id="si-learn-list"></div></div>
+  <div class="si-chart-box" id="si-rounds"><h3>Lines finished, by item <small>simulated</small></h3>
+  <p class="si-read">How to read this: each line is one kind of item; left is the built-in picker, each step right is one more program the agent wrote. A filled dot means it tested better than the program in use and went on the floor; a hollow dot means the floor kept the one in use.</p>
+  <canvas id="si-chart"></canvas>
+  <div class="si-legend" id="si-legend"></div></div>
+  <div class="si-chart-box" id="si-timeline"><h3>Whole floor, before → after each new item <small>simulated · 95% bars</small></h3>
+  <p class="si-read" id="si-tl-read">How to read this: each column adds one new kind to the floor. The hollow dot is the whole floor's finished share with that kind on the built-in picker, the filled dot with the program the agent wrote; the bars are 95% ranges.</p>
+  <canvas id="si-tl"></canvas></div>
+  <h3 class="si-th">Round by round</h3><div class="si-tables" id="si-tables"></div>
+  <p class="si-foot" id="si-foot"></p>
+</section>
+<section class="card agent-card" id="agent-card">
+    <div class="card-head"><h2>Engineer agent</h2><span class="note">An AI agent writes the pick program; it runs fenced in its own process.</span></div>
+    <div id="ag-empty" class="ag-empty">No new pick programs yet.</div>
+    <div id="ag-body" hidden>
+      <div class="ag-trigger" id="ag-trigger"></div>
+      <ol class="ag-steps" id="ag-steps"></ol>
+      <table class="ag-kinds"><thead><tr><th>product</th><th>program in use</th><th>with the built-in program</th><th>with the agent-written program</th></tr></thead><tbody id="ag-kinds"></tbody></table>
+      <div class="ag-code-head"><span id="ag-code-title">deployed code</span><span id="ag-code-sha" class="note"></span></div>
+      <pre class="ag-code" id="ag-code"></pre>
+    </div>
+  </section>
+</section>
+
+<section class="mode" id="m-brain" hidden>
+  <div class="an-head"><h2>Brain</h2><span class="note" id="br-where">Our control program and every process it runs, live.</span></div>
+  <p class="br-id" id="br-id"></p>
+  <div class="an-figs br-figs" id="br-figs"></div>
+  <div class="br-grid">
+    <section class="card br-wide"><h3>Every process <span class="note">one picture is one QNX process · click one for its live log</span></h3>
+      <div class="br-map" id="br-map"></div><p class="br-info" id="br-info">Point at a picture to see that process. Click it for its live log.</p>
+      <div class="br-log" id="br-log" hidden><div class="br-log-h" id="br-log-h"></div><ol id="br-log-l"></ol></div></section>
+    <div id="br-plat"></div>
+    <section class="card"><h3>Route planning: the slowest plan each second</h3><canvas class="br-c" id="br-c-plan"></canvas></section>
+  </div>
+  <p class="note br-foot">These numbers come from the control software itself, about once a second. Real on QNX: the brain, every robot’s control process, the arms and their vision. Simulated: robot bodies, camera pictures, items and physics.</p>
+</section>
+
+<section class="mode" id="m-setup" hidden>
+  <section class="card designer" id="designer">
+    <div class="card-head"><h2>Design a floor</h2><span class="note" id="fd-engine"></span></div>
+    <div class="fd-grid">
+      <div class="fd-left">
+        <div class="fd-tools" id="fd-tools">
+          <span class="fd-lbl">Draw a zone:</span>
+          <button type="button" data-z="STORAGE" class="sel">Storage</button><button type="button" data-z="PICKING">Picking</button>
+          <button type="button" data-z="SHIPPING">Shipping</button><button type="button" data-z="PARKING">Parking</button>
+          <button type="button" data-z="ERASE">Erase</button>
+          <span class="fd-lbl">Start from:</span>
+          <button type="button" data-p="ecommerce">Online store</button><button type="button" data-p="car_factory">Car factory</button><button type="button" data-p="dense">Dense</button>
+        </div>
+        <div class="fd-wrap"><canvas id="fd-canvas" aria-label="Floor designer: drag to draw zones"></canvas></div>
+        <div class="fd-hint">Drag on the grid to draw a zone. Drag a zone to move it, drag its corner to resize it. Shelves, arms and parking fill in by themselves.<br>Zones: 2 cells from walls and each other. Picking: 8 wide, 3 rows per arm. Shipping: 4 wide.</div>
+      </div>
+      <div class="fd-right">
+        <label class="sl"><span class="sl-l">Width</span><input type="range" id="fd-w" min="24" max="96" step="1" value="64"><span class="sl-v" id="fd-wv"></span></label>
+        <label class="sl"><span class="sl-l">Depth</span><input type="range" id="fd-h" min="16" max="48" step="1" value="40"><span class="sl-v" id="fd-hv"></span></label>
+        <div class="row fd-row"><span class="sl-l">Shelf depth</span><span class="seg" id="fd-depth"><button type="button" data-v="1">single</button><button type="button" data-v="2" class="sel">double</button></span></div>
+        <div class="row fd-row"><span class="sl-l">Aisle width</span><span class="seg" id="fd-aisle"><button type="button" data-v="1" class="sel">1 cell</button><button type="button" data-v="2">2 cells</button></span></div>
+        <div class="row fd-row"><span class="sl-l">Shelf direction</span><span class="seg" id="fd-run"><button type="button" data-v="ns" class="sel">north-south</button><button type="button" data-v="ew">east-west</button></span></div>
+        <label class="sl"><span class="sl-l">Picking arms</span><input type="range" id="fd-arms" min="1" max="8" step="1" value="3"><span class="sl-v" id="fd-armsv"></span></label>
+        <label class="sl"><span class="sl-l">Robots</span><input type="range" id="fd-robots" min="4" max="200" step="1" value="24"><span class="sl-v" id="fd-robotsv"></span></label>
+        <div class="fd-counts" id="fd-counts"></div>
+        <div class="fd-reason" id="fd-reason"></div>
+        <button type="button" class="btn primary" id="fd-run-btn">Run this floor</button>
+        <div class="note" id="fd-run-note">Restarts the floor for everyone.</div>
+      </div>
+    </div>
+  </section>
+  <div class="setup-grid">
+<section class="card setup" id="setup">
+      <div class="card-head"><h2>Set up the floor</h2><span id="scn-now" class="note"></span></div>
+      <div class="scn-pick" id="scn-pick">
+        <button type="button" class="scn" data-scn="ecommerce"><b>Online store</b><span>fulfilment floor: boxes, bottles, pouches, polybags; 3 arms, 1 shipping dock</span></button>
+        <button type="button" class="scn" data-scn="car_factory"><b>Car factory</b><span>line-side kitting of car parts: panels, shafts, parts bags, harnesses; 8 arms, 3 docks to the assembly line</span></button>
+        <button type="button" class="scn" data-scn="dense"><b>Dense storage</b><span>tighter aisles, more racks</span></button>
+      </div>
+      <div class="specs" id="specs"></div>
+      <div class="row grasp-row"><span class="sl-l">Grasp choice</span>
+        <span class="seg" id="grasp"><button type="button" data-g="rule">rule</button><button type="button" data-g="net">learned net</button></span></div>
+      <div class="row grasp-row"><span class="sl-l">Human assist</span>
+        <span class="seg" id="assist"><button type="button" data-a="off">off</button><button type="button" data-a="on">on</button></span>
+        </div>
+      <div class="row seed-row"><span class="sl-l">Items</span><span id="seed-v" class="mono"></span><button type="button" id="seed-new" class="btn small">New random items</button></div>
+      <div class="fixed" id="fixed"></div>
+      <div class="row"><button id="apply" class="btn primary">Restart the floor with these settings</button></div>
+      <div class="note" id="apply-note">Restarts the floor for everyone.</div>
+    </section>
+    <div class="setup-side">
+<section class="card controls" id="controls">
+      <div class="card-head"><h2>Run it yourself</h2><span id="ctl-note" class="note"></span></div>
+      <div class="ctl">
+        <div class="ctl-t">Send an order</div>
+        <div id="skus" class="chips"></div>
+        <div class="row"><button id="send-order" class="btn primary">Send order</button><button id="rand-order" class="btn">Random order</button><span id="basket" class="basket"></span></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-t">Stop one robot's process <span class="sub">QNX notices it died and the brain restarts it</span></div>
+        <div class="row"><button id="kill" class="btn">Stop a random robot's process</button></div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-t">Walk onto the floor <span class="sub">robots within 1.5 m of the person must stop</span></div>
+        <div class="row"><button id="person" class="btn">Put a person on the floor</button></div>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+<section class="card kpis setup-dup">
+      <div class="kpi big"><div class="v" id="k-lph">-</div><div class="l">order lines / hour <span id="k-speed"></span></div><div class="assume" id="k-assume"></div></div>
+      <div class="kpi"><div class="v" id="k-done">-</div><div class="l">lines picked</div></div>
+      <div class="kpi"><div class="v" id="k-alive">-</div><div class="l">robots alive</div></div>
+      <div class="kpi"><div class="v" id="k-restarts">-</div><div class="l">restarts survived</div></div>
+      <div class="kpi"><div class="v" id="k-coll">-</div><div class="l">collisions</div></div>
+      <div class="kpi"><div class="v" id="k-orders">-</div><div class="l">orders shipped</div></div>
+      <div class="kpi"><div class="v" id="k-manual">-</div><div class="l">exceptions <small>(no robot could pick)</small></div></div>
+    </section>
+<section class="card ladder">
+      <div class="card-head"><h2>Picks by fallback layer</h2></div>
+      <div class="lrow"><span class="ln">1</span><span class="lt">best grasp</span><span class="bar"><i id="b1"></i></span><span class="lv" id="l1">-</span></div>
+      <div class="lrow"><span class="ln">2</span><span class="lt">next candidate</span><span class="bar"><i id="b2"></i></span><span class="lv" id="l2">-</span></div>
+      <div class="lrow"><span class="ln">3</span><span class="lt">finger gripper</span><span class="bar"><i id="b3"></i></span><span class="lv" id="l3">-</span></div>
+      <div class="lrow"><span class="ln">4</span><span class="lt">nudge and retry</span><span class="bar"><i id="b4"></i></span><span class="lv" id="l4">-</span></div>
+    </section>
+<div class="truth auto" id="auto">Fully automated: no people take part in this run unless a visitor turns on human assist or walks a person onto the floor.</div>
+    </div>
+  </div>
+</section>
+</main>
+<section class="card focus-card drawer" id="focus-card" hidden>
+    <div class="card-head"><h2 id="fc-title">Focus</h2><span><button type="button" class="btn small" id="fc-an" title="Open this on the Analyze page, its events only">Analyze</button> <button type="button" class="btn small" id="fc-close">Close</button></span></div>
+    <div class="fc-state" id="fc-state"></div>
+    <div class="fc-pin" id="fc-pin" hidden></div>
+    <div class="fc-top">
+      <div class="fc-proc"><h3 id="fc-proc-h">Process</h3><dl id="fc-proc"></dl></div>
+      <div class="fc-ctl"><h3>Controls <span class="note" id="fc-ctl-note"></span></h3><div class="fc-btns" id="fc-btns"></div><div class="fc-msg" id="fc-msg" hidden></div></div>
+    </div>
+    <div class="fc-cam" id="fc-cam-box" hidden>
+      <h3>What the arm's camera sees <span class="note" id="fc-cam-note"></span><button type="button" class="btn small" id="fc-cam-turn">Turn the view</button></h3>
+      <canvas id="fc-cam"></canvas>
+    </div>
+    <div class="fc-grid">
+      <div class="fc-col">
+        <h3>Its log <span class="note" id="fc-log-note">every decision its code made this run, newest first</span></h3>
+        <ol class="fc-trace" id="fc-trace"></ol>
+        <h3>QNX messages <span class="note" id="fc-watch-note"></span></h3>
+        <div class="fc-msgs" id="fc-msgs"></div>
+      </div>
+      <div class="fc-col">
+        <h3>Code <span class="note" id="fc-code-note"></span></h3>
+        <div class="fc-tabs" id="fc-tabs"></div>
+        <pre class="fc-code" id="fc-code"></pre>
+      </div>
+    </div>
+  </section>
+<canvas class="cin-armview" id="cin-armview" hidden></canvas><div class="cin-cap" id="cin-cap" hidden></div><div class="cin-unit" id="cin-unit" hidden><h3 id="cu-title"></h3><p id="cu-state"></p><ol id="cu-log"></ol><canvas id="cu-cam"></canvas><small id="cu-note"></small></div><div class="cin-lower" id="cin-lower" hidden></div><div class="cin-chips" id="cin-chips"></div>
+<footer class="replay" id="replay-bar">
+  <div class="rb-row">
+    <button id="go-live" class="btn small">Live</button>
+    <select id="runs" aria-label="Recorded run"></select>
+    <button id="play" class="btn small" disabled>Pause</button>
+    <select id="speed" aria-label="Replay speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select>
+  </div>
+  <div class="rb-row scrub"><input id="scrub" type="range" min="0" max="1000" value="0" disabled aria-label="Replay position"><span id="rtime" class="rtime">-</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+#!/bin/bash
+# ./gate - build skill.c and try it in the simulator against the built-in chooser. The only command you have.
+cd "$(dirname "$0")"
+N=$(( $(cat .tries 2>/dev/null || echo 0) + 1 ))
+if [ $N -gt 6 ]; then echo "No gate runs left (6 used)."; exit 1; fi
+echo $N > .tries
+[ -f skill.c ] || { echo "skill.c does not exist"; exit 1; }
+cp skill.c .try_$N.c
+sed -E 's#"([./]*common/)?verra_skill\.h"#"../../../common/verra_skill.h"#' skill.c > .send.c
+scp -q .send.c ${VERRA_SIM_HOST:-localhost}:verra/agent/work/20261213-124924-polybag/polybag_v3.c || { echo "could not reach the build machine"; exit 1; }
+OUT=$(ssh ${VERRA_SIM_HOST:-localhost} 'cd ~/verra/cell && CONTROL_SKILL= OFF=20 nice -n 10 timeout 400 bash tools/skill_gate.sh ../agent/work/20261213-124924-polybag/polybag_v3.c polybag 60 21,22 2>&1' | tail -60)
+echo "$OUT" | grep -v '^GATE ' | tail -40
+echo "$OUT" | grep '^GATE ' | tail -1 | sed 's/^GATE //' > .gate_$N.json
+python3 - "$N" <<'P'
+import json, sys
+n = sys.argv[1]
+try: g = json.load(open(f".gate_{n}.json"))
+except Exception: g = {"build": False}
+why = []
+if not g.get("build"): ok = False; why.append("it did not build - read the compiler output above")
+else:
+    c, s, fz = g["control"], g["skill"], g.get("fence", {})
+    ok = True
+    if g.get("skill_lines_planned", 0) < s["lines"] * 0.9: ok = False; why.append("your skill answered for too few lines (late, crashed or returned 0)")
+    if fz.get("dropped_attempts", 0) > 0: ok = False; why.append(f"the cell dropped {fz['dropped_attempts']} of your attempts as out of range")
+    if s["done"] < c["done"]: ok = False; why.append(f"finished {s['done']*100:.0f}% of lines, the control finishes {c['done']*100:.0f}%")
+    better_tries = s["tries_per_line"] <= 0.90 * c["tries_per_line"]
+    better_done = s["done_ci"][0] > c["done"]            # the skill's lower confidence bound beats the built-in's rate
+    if not (better_tries or better_done): ok = False; why.append(f"not a clear win: {s['tries_per_line']:.2f} tries per line vs {c['tries_per_line']:.2f} (need 10% fewer), done {s['done']*100:.0f}% vs {c['done']*100:.0f}% (or a done rate clearly above the control's)")
+    if ok: why.append(f"done {s['done']*100:.0f}% vs {c['done']*100:.0f}%, tries per line {s['tries_per_line']:.2f} vs {c['tries_per_line']:.2f}, exceptions {s['exceptions']} vs {c['exceptions']}")
+g["pass"] = ok; g["why"] = "; ".join(why); g["try"] = int(n)
+json.dump(g, open(f".gate_{n}.json", "w"))
+print(f"VERDICT {'pass' if ok else 'fail'}: {g['why']}   (gate run {n} of 6)")
+P

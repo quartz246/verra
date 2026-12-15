@@ -1,0 +1,13 @@
+{
+ "job": "20261213-150259-lean_panel",
+ "kind": "lean_panel",
+ "name": "lean_panel_v3",
+ "seconds": 283,
+ "gate_runs": 1,
+ "passed": true,
+ "final": "**What the item needed:** The centred top-edge finger grip was already right about 89% of the time. The extra tries came from what happened after a miss: two more retries a few cm along the same edge, which almost never held, and cup tries in the middle of partly hidden flat areas, which missed all 3 times they went first.\n\n**What `skill.c` does:** It keeps the current program's centred edge grip. It only uses the cup on a flat area the size of one whole panel, and it spreads later tries over different panels. On the first plan it stirs the tote after one miss instead of after three.\n\n**Numbers (passed on gate run 1 of 6):** done 98.3% vs 95.0%, tries per line 1.48 vs 1.90 (22% fewer), exceptions 2 vs 6, 0 attempts dropped, slowest answer 8.4 ms.",
+ "deployed": true,
+ "sha256": "d746cf512ed8877138f145def0b5ab5fb252cac9de8a1973740d85bd29df3100",
+ "lines": 149,
+ "build_tail": "BUILT\n"
+}

@@ -1,0 +1,61 @@
+[
+ {
+  "round": 0,
+  "program": "builtin",
+  "gate": "none",
+  "done": 0.8683,
+  "done_lo": 0.8389,
+  "done_hi": 0.8931,
+  "first_try": 0.255,
+  "tries_per_line": 2.85,
+  "exceptions": 79,
+  "agent_s": 0,
+  "gate_runs": 0,
+  "loc": 0
+ },
+ {
+  "round": 1,
+  "program": "shaft_v6",
+  "gate": "pass",
+  "done": 0.995,
+  "done_lo": 0.9854,
+  "done_hi": 0.9983,
+  "first_try": 0.9,
+  "tries_per_line": 1.145,
+  "exceptions": 3,
+  "agent_s": 166,
+  "gate_runs": 1,
+  "loc": 139,
+  "job": "20261213-124851-shaft"
+ },
+ {
+  "round": 2,
+  "program": "shaft_v6",
+  "gate": "fail",
+  "done": 0.995,
+  "done_lo": 0.9854,
+  "done_hi": 0.9983,
+  "first_try": 0.9,
+  "tries_per_line": 1.145,
+  "exceptions": 3,
+  "agent_s": 385,
+  "gate_runs": 5,
+  "loc": 0,
+  "job": "20261213-125242-shaft"
+ },
+ {
+  "round": 3,
+  "program": "shaft_v6",
+  "gate": "none",
+  "done": 0.995,
+  "done_lo": 0.9854,
+  "done_hi": 0.9983,
+  "first_try": 0.9,
+  "tries_per_line": 1.145,
+  "exceptions": 3,
+  "agent_s": 36,
+  "gate_runs": 0,
+  "loc": 0,
+  "job": "20261213-125925-shaft"
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "kind": "heavy_sack",
+ "program": "heavy_sack_v1",
+ "seeds": "101,102,103",
+ "lines": 600,
+ "done": 0.5833,
+ "done_lo": 0.5435,
+ "done_hi": 0.6221,
+ "first_try": 0.2133,
+ "tries_per_line": 7.34,
+ "exceptions": 250,
+ "lines_planned_by_skill": 600,
+ "platform": "Linux build of vr_cell, simulated world, motion none, fully automated"
+}

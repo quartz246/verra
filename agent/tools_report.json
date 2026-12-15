@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Twin bellows cup",
+  "family": "suction",
+  "numbers": {
+   "cup_diameter_mm": 40,
+   "cups": 2,
+   "bellows_travel_mm": 20,
+   "cup_spacing_mm": 120
+  },
+  "for_kinds": [
+   "wiring_harness",
+   "parts_bag"
+  ],
+  "misses_addressed": 1518
+ },
+ {
+  "name": "Switchable steel magnet",
+  "family": "magnet",
+  "numbers": {
+   "face_mm": "25x60",
+   "pull_force_N": 100
+  },
+  "for_kinds": [
+   "lean_panel",
+   "shaft",
+   "spanner"
+  ],
+  "misses_addressed": 1159
+ },
+ {
+  "name": "Soft wide fingers",
+  "family": "fingers",
+  "numbers": {
+   "max_opening_mm": 150,
+   "finger_length_mm": 100,
+   "pad_width_mm": 50,
+   "pad_material": "soft silicone"
+  },
+  "for_kinds": [
+   "parts_bag",
+   "wiring_harness",
+   "spanner"
+  ],
+  "misses_addressed": 929
+ }
+]

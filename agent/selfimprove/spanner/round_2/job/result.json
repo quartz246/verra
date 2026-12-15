@@ -1,0 +1,13 @@
+{
+ "job": "20261213-145104-spanner",
+ "kind": "spanner",
+ "name": "spanner_v2",
+ "seconds": 582,
+ "gate_runs": 4,
+ "passed": true,
+ "final": "The item needed fingers placed where the built-in chooser already puts them along the spanner: moving the grasp toward the centre of mass or the middle (what the old program did for spanners it could see end to end) was what made first tries fail.\n\nMy `skill.c` keeps each built-in finger grasp point along the item and only straightens the angle across the shank and centres the grasp on it. It ranks the grasps by height plus the built-in's score and marks down ones that look like two spanners side by side or where a finger has no room.\n\nPassing run (gate run 4 of 6): done 100% vs 99%, 2.80 vs 3.52 tries per line (20% fewer), first-try success 42.5% vs 7.5%, exceptions 0 vs 1, no attempts dropped, worst answer 0.91 ms.\n\nI stopped at the pass, so the file still carries code it doesn't use: the item-tracing and centre-of-mass logic, now switched off by two flags (`MOVE 0`, `SHIFT 0`). Its header comment still describes the centre-of-mass approach. Removing that code should change nothing, but any edit needs another gate run (2 are left).\n\nWhy moving the grasp fails is my reading of the results, not confirmed: the simulator gives no reasons for misses.",
+ "deployed": true,
+ "sha256": "4ab4db158b42bcb133ae9ea3fbab8853f5be111748c372c4f7005ad8eb0cba0d",
+ "lines": 138,
+ "build_tail": "BUILT\n"
+}

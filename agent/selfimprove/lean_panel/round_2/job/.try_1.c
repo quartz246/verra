@@ -1,0 +1,169 @@
+/* lean_panel_v2 - sheet panel 240x170x9 mm, 1.0 kg, standing leaning in the tote.
+ * v1 ranked the built-in finger pairs (anywhere along a top edge) above its own centred grips, so first tries
+ * often gripped far from the centre of mass and the panel twisted out. v2: find each top edge, follow the ridge
+ * both ways to its real ends, grip at the middle (corrected for a tilted edge), close across the sheet.
+ * Those go first; flat panels get the cup at the patch centre; built-in pairs only as late fallbacks.
+ */
+#include "verra_skill.h"
+#include <math.h>
+#include <string.h>
+
+#define PI_F 3.14159265f
+
+static int inside(const vr_frame_t *f, float x, float y)
+{
+    return x > f->tx0 + 0.004f && x < f->tx1 - 0.004f && y > f->ty0 + 0.004f && y < f->ty1 - 0.004f;
+}
+static int fingers_in(const vr_frame_t *f, float x, float y, float yaw, float open)
+{
+    float r = open / 2.f + VS_F_T, ux = cosf(yaw) * r, uy = sinf(yaw) * r;
+    return inside(f, x + ux, y + uy) && inside(f, x - ux, y - uy);
+}
+static void climb(const vr_frame_t *f, float *x, float *y)
+{
+    for (int it = 0; it < 30; it++) {
+        float bz = vs_z(f, *x, *y), bx = *x, by = *y;
+        for (int k = 0; k < 8; k++) {
+            float a = k * PI_F / 4.f, nx = *x + 0.004f * cosf(a), ny = *y + 0.004f * sinf(a);
+            if (!inside(f, nx, ny)) continue;
+            float z = vs_z(f, nx, ny);
+            if (z > bz + 0.0005f) { bz = z; bx = nx; by = ny; }
+        }
+        if (bx == *x && by == *y) break;
+        *x = bx; *y = by;
+    }
+}
+static float narrow(const vr_frame_t *f, float x, float y, float *yaw)
+{
+    float bw = 1e9f, a0 = 0.f, st = PI_F / 12.f, mx, my;
+    for (int k = 0; k < 12; k++) {
+        float a = k * st, w = vs_width(f, x, y, a, 0.f, &mx, &my);
+        if (w > 0.f && w < bw) { bw = w; a0 = a; }
+    }
+    for (int r = 0; r < 2; r++) {
+        st *= 0.5f; float b = a0;
+        for (int s = -1; s <= 1; s += 2) {
+            float a = a0 + s * st, w = vs_width(f, x, y, a, 0.f, &mx, &my);
+            if (w > 0.f && w < bw) { bw = w; b = a; }
+        }
+        a0 = b;
+    }
+    *yaw = a0;
+    return bw < 1e8f ? bw : -1.f;
+}
+/* follow the ridge along (ex,ey); returns distance, *real = 1 if it ended at a drop (true corner) */
+static float walk(const vr_frame_t *f, float x, float y, float ex, float ey, float *zend, int *real)
+{
+    float z = vs_z(f, x, y), d = 0.f;
+    *real = 0;
+    for (int k = 0; k < 90; k++) {
+        float bz = -1e9f, bx = x, by = y;
+        for (int t = -3; t <= 3; t++) {
+            float nx = x + 0.003f * ex - t * 0.002f * ey, ny = y + 0.003f * ey + t * 0.002f * ex;
+            if (!inside(f, nx, ny)) continue;
+            float zz = vs_z(f, nx, ny);
+            if (zz > bz) { bz = zz; bx = nx; by = ny; }
+        }
+        if (bz < -1e8f) break;
+        if (bz < z - 0.006f || bz < f->zfloor + 0.02f) { *real = 1; break; }
+        if (bz > z + 0.006f) break;
+        x = bx; y = by; z = bz; d += 0.003f;
+    }
+    *zend = z;
+    return d;
+}
+static int add(vr_plan_t *out, int tool, float x, float y, float z, float yaw, float open)
+{
+    for (int q = 0; q < out->n; q++)
+        if (hypotf(out->a[q].x - x, out->a[q].y - y) < 0.03f) return 0;
+    vr_attempt_t *a = &out->a[out->n++];
+    memset(a, 0, sizeof *a);
+    a->tool = tool; a->x = x; a->y = y; a->z = z; a->yaw = yaw; a->open = open;
+    a->dwell_ms = tool == VS_FINGERS ? 400 : 300;
+    a->approach_speed = 0.2f; a->press_mm = tool == VS_SUCTION ? 5.f : 0.f;
+    return 1;
+}
+typedef struct { float s, x, y, z, yaw, open; int tool; } opt_t;
+
+int skill_plan(const vr_frame_t *f, const vr_cand_t *c, int n, vr_plan_t *out)
+{
+    opt_t o[VS_MAX_CANDS + 32]; int no = 0;
+    float zmax = f->zfloor + 0.29f, rx[12], ry[12]; int nr = 0, npatch = 0;
+    out->n = 0;
+    for (int i = 0; i < n && i < VS_MAX_CANDS; i++) {          /* built-in: late fallbacks only */
+        if (!inside(f, c[i].x, c[i].y) || c[i].z < f->zfloor || c[i].z > zmax) continue;
+        if (c[i].tool == VS_FINGERS) {
+            float op = c[i].open > VS_F_MAXOPEN ? VS_F_MAXOPEN : c[i].open;
+            if (op > 0.075f || !fingers_in(f, c[i].x, c[i].y, c[i].yaw, op)) continue;
+            o[no++] = (opt_t){ 1.5f - 10.f * (op - 0.05f), c[i].x, c[i].y, c[i].z, c[i].yaw, op, VS_FINGERS };
+        } else if (vs_slope_deg(f, c[i].x, c[i].y) < 12.f)
+            o[no++] = (opt_t){ 0.5f + 0.1f * c[i].score, c[i].x, c[i].y, c[i].z, 0.f, 0.f, VS_SUCTION };
+    }
+    for (int i = -1; i < n && i < VS_MAX_CANDS && nr < 12; i++) {
+        float x, y, z0;
+        if (i < 0) vs_highest(f, &x, &y, &z0); else { x = c[i].x; y = c[i].y; }
+        if (!inside(f, x, y)) continue;
+        vs_patch_t p;                                          /* flat-lying panel: cup at its centre */
+        if (npatch < 3 && vs_slope_deg(f, x, y) < 10.f && ++npatch &&
+            vs_patch(f, x, y, &p) && p.area_m2 > 0.02f && p.tilt_deg < 10.f && inside(f, p.cx, p.cy) &&
+            vs_slope_deg(f, p.cx, p.cy) < 10.f && vs_rough_mm(f, p.cx, p.cy) < 2.5f &&
+            vs_edge_dist(f, p.cx, p.cy) > 0.025f) {
+            float cz = vs_cup_z(f, p.cx, p.cy);
+            if (cz > f->zfloor && cz < zmax) o[no++] = (opt_t){ 3.3f, p.cx, p.cy, cz, 0.f, 0.f, VS_SUCTION };
+        }
+        climb(f, &x, &y);                                      /* standing panel: its top edge */
+        int seen = 0;
+        for (int q = 0; q < nr; q++) if (hypotf(rx[q] - x, ry[q] - y) < 0.02f) seen = 1;
+        if (seen) continue;
+        rx[nr] = x; ry[nr] = y; nr++;
+        float yaw, w = narrow(f, x, y, &yaw);
+        if (w < 0.006f || w > 0.060f || vs_z(f, x, y) - f->zfloor < 0.03f) continue;
+        float ex = -sinf(yaw), ey = cosf(yaw), za, zb; int ra, rb;
+        float d1 = walk(f, x, y, ex, ey, &za, &ra), d2 = walk(f, x, y, -ex, -ey, &zb, &rb);
+        float L = d1 + d2, s = 0.5f * (d1 - d2), sc = 3.0f;
+        if (ra && rb && L > 0.14f && L < 0.27f) {              /* both true corners: tilt correction */
+            float hh = L > 0.205f ? 0.085f : 0.12f, sh = sinf(atan2f(za - zb, L)) * hh;
+            if (sh > 0.04f) sh = 0.04f; if (sh < -0.04f) sh = -0.04f;
+            s += sh; sc += 0.6f;
+        } else if (ra != rb && L < 0.24f) {                    /* one end hidden: half length from the true end */
+            float hl = L > 0.17f ? 0.12f : 0.10f;
+            s = ra ? d1 - hl : hl - d2; sc += 0.2f;
+        }
+        float cx = x + s * ex, cy = y + s * ey, mx, my;
+        if (!inside(f, cx, cy)) continue;
+        climb(f, &cx, &cy);
+        float y2, w2 = narrow(f, cx, cy, &y2);
+        if (w2 < 0.006f || w2 > 0.060f) continue;
+        if (vs_width(f, cx, cy, y2, 0.f, &mx, &my) > 0.f && inside(f, mx, my)) { cx = mx; cy = my; }
+        w = w2; yaw = y2;
+        float top = vs_z(f, cx, cy);
+        if (top - f->zfloor < 0.03f) continue;
+        float open = w + 0.035f; if (open < 0.045f) open = 0.045f; if (open > VS_F_MAXOPEN) open = VS_F_MAXOPEN;
+        if (!fingers_in(f, cx, cy, yaw, open)) continue;
+        float ux = cosf(yaw), uy = sinf(yaw), r = open / 2.f + VS_F_T / 2.f;
+        float f1 = vs_finger_floor(f, cx + r * ux, cy + r * uy, yaw);
+        float f2 = vs_finger_floor(f, cx - r * ux, cy - r * uy, yaw);
+        float z = top - 0.022f, fl = f1 > f2 ? f1 : f2;
+        if (fl > z - 0.003f) z = fl + 0.003f;
+        if (z > top - 0.010f || z < f->zfloor + 0.005f || z > zmax) continue;
+        float clr = top - fl; if (clr > 0.08f) clr = 0.08f;
+        while (yaw >= PI_F) yaw -= PI_F; while (yaw < 0.f) yaw += PI_F;
+        o[no++] = (opt_t){ sc + 2.f * clr + (top - f->zfloor), cx, cy, z, yaw, open, VS_FINGERS };
+    }
+    int used[VS_MAX_CANDS + 32] = {0};
+    for (int k = 0; k < no && out->n < 5; k++) {
+        int b = -1;
+        for (int i = 0; i < no; i++) if (!used[i] && (b < 0 || o[i].s > o[b].s)) b = i;
+        used[b] = 1;
+        add(out, o[b].tool, o[b].x, o[b].y, o[b].z, o[b].yaw, o[b].open);
+    }
+    if (out->n == 0 && f->pass == 0) {
+        float x, y, z; vs_highest(f, &x, &y, &z);
+        if (z > zmax) z = zmax;
+        add(out, VS_FINGERS, x, y, z, 0.f, 0.05f);
+        out->a[0].nudge_first = 1;
+    }
+    const char *m = "centred top-edge fingers first, cup flat panels";
+    strncpy(out->note, m, 63); out->note[63] = 0;
+    return out->n;
+}

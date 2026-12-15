@@ -1,0 +1,13 @@
+{
+ "job": "20261213-144124-parts_bag",
+ "kind": "parts_bag",
+ "name": "parts_bag_v3",
+ "seconds": 269,
+ "gate_runs": 1,
+ "passed": true,
+ "final": "The item needed fingers, not suction. In the field log the cup held only 17 of 228 tries (about 4 of 150 on bags lying on the floor), while fingers held 33 of 73. Most wasted tries came from a run of suction misses after one finger miss, and from retrying grasp spots that had already failed. Nudges (stirring the tote) don't count as tries.\n`skill.c` keeps the old \"jaw across the whole lump\" finger rule with a slightly wider search, skips spots that the cell's recent-attempt log shows already failed, and stirs the tote when the good finger options run out instead of trying suction. Suction is used only on raised bags, or after three stirs on the same line.\nPassing run (gate run 1 of 6): 85% of lines done vs 80% for the current program, 3.23 vs 4.72 tries per line (32% fewer), 18 vs 24 exceptions, 0 attempts dropped, worst answer 6.5 ms.",
+ "deployed": true,
+ "sha256": "8c1255b9f6625e6135b6875073e9aa5709d972b1ddee5762cabb4bedfa25a8f1",
+ "lines": 147,
+ "build_tail": "BUILT\n"
+}

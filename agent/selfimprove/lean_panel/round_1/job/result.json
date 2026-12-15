@@ -1,0 +1,13 @@
+{
+ "job": "20261213-144840-lean_panel",
+ "kind": "lean_panel",
+ "name": "lean_panel_v1",
+ "seconds": 403,
+ "gate_runs": 3,
+ "passed": true,
+ "final": "Gate run 3 of 6 passed: `VERDICT pass`.\n\n- **What the item needed:** a leaning panel shows the camera a steep face, so the suction cup rarely seals on it (22% held in the field). The thin top edge is what can be gripped: the built-in's finger grasps held 65% of the time, and almost always when opened narrow (\u22640.062 m). The built-in failed mainly because it tried suction first.\n- **What `skill.c` does:** it ranks grasps in one list. The built-in's finger grasps come first, narrowest opening first. Next is suction, only on a panel lying flat, at its centre. Then come its own top-edge grasps: it climbs to the edge, picks the angle with the narrowest width, centres along the edge and checks there's room for both fingers. The built-in's suction picks go last. It plans up to 5 attempts at different spots, or stirs the tote first if it finds nothing.\n- **Numbers from the passing run:** done 99.2% vs 98.3%, tries per line 1.81 vs 2.76 (34% fewer), first try 67.5% vs 35.8%, exceptions 1 vs 2. The cell dropped none of the skill's attempts, and the slowest answer was 9.9 ms against a 25 ms budget.\n\nThe file is about 152 lines, slightly over the ~150 guideline. Run 1 failed on speed (answers up to 38 ms, so the cell unloaded the skill) and run 2 finished too few lines (78%), because its plans were too short.",
+ "deployed": true,
+ "sha256": "f9aadf7cf049ce193cbcf6b77e6d12133e2dd23b45514fce865fcec1f1d843d6",
+ "lines": 152,
+ "build_tail": "BUILT\n"
+}
