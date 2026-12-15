@@ -4214,3 +4214,37 @@
   setInterval(() => { try { tick(); } catch (e) { /* optional */ } }, 100);
 })();
 /* ---- end servo panel (owner Dec 14) */
+
+/* ---- owner Dec 14: "this data huge needs to be in engineer tab next to each arm": every arm card on the Engineer tab
+   (#cells) shows the six servo pulses its QNX process sends (same channels and ranges as the focus card's panel). */
+(function () {
+  const CH = [["Base", 602, 1012], ["Shoulder", 602, 1012], ["Elbow", 602, 1012], ["Wrist pitch", 602, 1012], ["Wrist roll", 602, 1012], ["Gripper", 620, 930]];
+  const built = new WeakMap();
+  function ensure(card) {
+    let b = built.get(card); if (b) return b;
+    const cv = card.querySelector("canvas"); if (!cv) return null;
+    const box = document.createElement("div"); box.className = "cservo";
+    const h = document.createElement("div"); h.className = "cservo-h"; h.textContent = "Servo signals ";
+    const n = document.createElement("span"); n.className = "cservo-n"; h.append(n); box.append(h);
+    const g = document.createElement("div"); g.className = "cservo-g";
+    const rows = CH.map(([name]) => { const l = document.createElement("span"); l.className = "cs-l"; l.textContent = name;
+      const t = document.createElement("span"); t.className = "cs-t"; const f = document.createElement("i"); t.append(f);
+      const v = document.createElement("span"); v.className = "cs-v"; g.append(l, t, v); return { f, v }; });
+    box.append(g); cv.after(box); b = { box, n, rows }; built.set(card, b); return b;
+  }
+  function tick() {
+    const S = window.__VERRA_S || {}, cards = document.querySelectorAll("#cells .cell"); if (!cards.length || !S.joints) return;
+    for (const card of cards) {
+      const m = /cell (\d+)/i.exec(card.title || ""); if (!m) continue;
+      const b = ensure(card); if (!b) continue;
+      const j = S.joints.get(+m[1]), sv = j && Array.isArray(j.servo) ? j.servo : null;
+      const note = sv ? (j.servo_mode === "dry" ? "PCA9685 at 50 Hz · no board connected" : "PCA9685 at 50 Hz") : "not running on this arm";
+      if (b.n.textContent !== note) b.n.textContent = note;
+      sv ? sv.forEach((c, i) => { const [, lo, hi] = CH[i], pct = Math.max(0, Math.min(100, (c - lo) / (hi - lo) * 100));
+          b.rows[i].f.style.width = pct.toFixed(1) + "%"; const t = String(c); if (b.rows[i].v.textContent !== t) b.rows[i].v.textContent = t; })
+         : b.rows.forEach((r) => { r.f.style.width = "0"; if (r.v.textContent !== "-") r.v.textContent = "-"; });
+    }
+  }
+  setInterval(() => { try { tick(); } catch (e) { /* optional */ } }, 150);
+})();
+/* ---- end servo on arm cards (owner Dec 14) */
