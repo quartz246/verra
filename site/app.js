@@ -4177,3 +4177,40 @@
   for (const b of document.querySelectorAll('#modes button[data-m="brain"]')) b.addEventListener("click", () => setTimeout(tick, 0));
   window.addEventListener("resize", () => { if (!host.hidden) tick(); });
 })();
+
+/* ---- owner Dec 14: "servo part on the arms": the six servo signals the QNX arm process sends (vr_cell --servo-out).
+   The arm's process maps its joints to the QNX Baby Robot Arm's servo board (PCA9685, 50 Hz, channel 0 base .. 5 gripper)
+   and reports the pulses in its joints telemetry; dry = computed and sent, no board connected. Shown in the arm's focus card. */
+(function () {
+  const CH = [["Base", 602, 1012], ["Shoulder", 602, 1012], ["Elbow", 602, 1012], ["Wrist pitch", 602, 1012], ["Wrist roll", 602, 1012], ["Gripper", 620, 930]];
+  let box = null, rows = [];
+  function build() {
+    const cam = document.getElementById("fc-cam-box"); if (!cam || box) return !!box;
+    box = document.createElement("div"); box.className = "fc-servo"; box.id = "fc-servo"; box.hidden = true;
+    const h = document.createElement("h3"); h.textContent = "Servo board signals ";
+    const n = document.createElement("span"); n.className = "note"; n.id = "fc-servo-note"; h.append(n); box.append(h);
+    const g = document.createElement("div"); g.className = "fc-servo-g";
+    rows = CH.map(([name]) => { const l = document.createElement("span"); l.className = "sl"; l.textContent = name;
+      const t = document.createElement("span"); t.className = "st"; const f = document.createElement("i"); t.append(f);
+      const v = document.createElement("span"); v.className = "sv"; g.append(l, t, v); return { f, v }; });
+    const p = document.createElement("p"); p.className = "fc-servo-p"; p.id = "fc-servo-p"; box.append(g, p);
+    cam.after(box); return true;
+  }
+  function tick() {
+    if (!build()) return; const S = window.__VERRA_S || {}, f = S.focus;
+    if (!f || f.k !== "c") { box.hidden = true; return; }
+    const j = S.joints && S.joints.get ? S.joints.get(+f.id) : null, sv = j && Array.isArray(j.servo) ? j.servo : null;
+    box.hidden = false;
+    const note = document.getElementById("fc-servo-note"), p = document.getElementById("fc-servo-p");
+    if (!sv) { note.textContent = "(not running on this arm)"; p.textContent = "This arm's process runs without servo output. Start it with --servo-out dry to send its servo signals.";
+      rows.forEach((r) => { r.f.style.width = "0"; r.v.textContent = "-"; }); return; }
+    note.textContent = "(QNX Baby Robot Arm, PCA9685 at 50 Hz" + (j.servo_mode === "dry" ? ", no board connected)" : ")");
+    sv.forEach((c, i) => { const [, lo, hi] = CH[i], pct = Math.max(0, Math.min(100, (c - lo) / (hi - lo) * 100));
+      rows[i].f.style.width = pct.toFixed(1) + "%"; const t = c + " (" + Math.round(pct) + "%)"; if (rows[i].v.textContent !== t) rows[i].v.textContent = t; });
+    const t = "Sent live by this arm's QNX process: the pulse it would drive on each of the six servos of QNX's Baby Robot Arm. "
+      + (j.servo_mode === "dry" ? "No servo board is connected; the arm and its physics are simulated." : "");
+    if (p.textContent !== t) p.textContent = t;
+  }
+  setInterval(() => { try { tick(); } catch (e) { /* optional */ } }, 100);
+})();
+/* ---- end servo panel (owner Dec 14) */

@@ -353,6 +353,10 @@ class Floor:
                     del self.totes[key]
         elif k == "joints" and isint(m.get("cell")) and 0 <= m["cell"] < 16:
             self.joints[m["cell"]] = {"q": m.get("q"), "grip": m.get("grip"), "tool": m.get("tool"), "rx": rx}
+            sv = m.get("servo")                    # owner Dec 14: the six servo pulses the QNX arm process drives (--servo-out)
+            if isinstance(sv, list) and len(sv) == 6 and all(isint(x) and 0 <= x < 4096 for x in sv):
+                self.joints[m["cell"]]["servo"] = sv
+                self.joints[m["cell"]]["servo_mode"] = "i2c" if m.get("servo_mode") == "i2c" else "dry"
             self._d_joints.add(m["cell"])
         elif k == "metric":
             self.metric = {kk: vv for kk, vv in m.items() if kk not in ("t", "src", "k")}
@@ -1218,6 +1222,30 @@ def targets_of(n, p, meta):
     return [meta["target"]] if meta.get("target") else []
 
 
+PUBLIC_RUNS = {"t": 0.0, "set": set()}
+INDEX_BUILD = threading.Semaphore(1)
+def public_run_ids():
+    """security review Dec 14: the runs a visitor may open = the public list (cached 60 s)"""
+    if time.monotonic() - PUBLIC_RUNS["t"] > 60:
+        rs = [r for r in list_runs() if not re.search(r"stress|linux", r.get("run", ""), re.I) and r.get("target") != "linux" and "linux" not in (r.get("targets") or [])]
+        PUBLIC_RUNS["set"] = set(r.get("run") for r in rs); PUBLIC_RUNS["t"] = time.monotonic()
+    return PUBLIC_RUNS["set"]
+def run_open_err(rid, local):
+    """-> None when this requester may open run rid now, else an error string"""
+    if local or rid == RUN.id:
+        return None
+    if rid not in public_run_ids():
+        return "no such run"
+    with INDEX_LOCK:
+        known = rid in INDEXES
+    if not known:
+        if not INDEX_BUILD.acquire(blocking=False):
+            return "busy: another recording is being opened, try again in a minute"
+        try:
+            get_index(rid)
+        finally:
+            INDEX_BUILD.release()
+    return None
 def list_runs():
     out = []
     try:
@@ -1442,7 +1470,7 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     def process_request(self, request, client_address):
         ip = client_address[0]
         with self.conn_lock:
-            if self.conns >= A.max_conns or self.conns_ip[ip] >= A.max_conns_ip:
+            if self.conns >= A.max_conns or (ip not in TRUSTED and self.conns_ip[ip] >= A.max_conns_ip):   # tunnel visitors: capped per real IP in the handler
                 STATS["conn_refused"] += 1
                 try:
                     request.sendall(b"HTTP/1.1 503 Busy\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
@@ -1478,6 +1506,7 @@ class H(http.server.BaseHTTPRequestHandler):
             v = self.headers.get("CF-Connecting-IP") or (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
             if v:
                 return v[:64], False
+            return "proxy-unknown", False                # security review Dec 14: through the tunnel without a visitor header = outsider
         return peer, peer in ("127.0.0.1", "::1") or (bool(os.environ.get("VERRA_TRUSTED_PREFIX")) and peer.startswith(os.environ.get("VERRA_TRUSTED_PREFIX")))
 
     def host_ok(self):
@@ -1787,9 +1816,12 @@ class H(http.server.BaseHTTPRequestHandler):
             rid = RUN.id or ""
         if not RUN_RE.match(rid) or not re.match(r"^[rc][0-9]{1,4}$", u) or not os.path.isfile(os.path.join(A.runs, rid, "telemetry.jsonl")):
             return self.jerr(400, "bad run or unit")
-        ip, _ = self.real_ip()
+        ip, local = self.real_ip()
         if not FOCUS_BUCKET.take(ip):
             return self.jerr(429, "slow down")
+        why = run_open_err(rid, local)
+        if why:
+            return self.jerr(503 if why.startswith("busy") else 404, why)
         try:
             upto = int((qs.get("upto") or ["0"])[0])
         except ValueError:
@@ -1810,6 +1842,8 @@ class H(http.server.BaseHTTPRequestHandler):
             rid = RUN.id or ""
         if not RUN_RE.match(rid) or not FRAME_RE.match(f):
             return self.jerr(400, "bad run or frame name")
+        if not self.real_ip()[1] and rid != RUN.id and rid not in public_run_ids():
+            return self.jerr(404, "no such frame")
         base = os.path.realpath(os.path.join(A.runs, rid))
         p = os.path.realpath(os.path.join(base, f))
         if not p.startswith(base + os.sep + "frames" + os.sep) or not os.path.isfile(p):
@@ -1894,7 +1928,10 @@ class H(http.server.BaseHTTPRequestHandler):
         speed = min(32.0, max(0.25, speed))
         if not RUN_RE.match(rid) or not os.path.isfile(os.path.join(A.runs, rid, "telemetry.jsonl")):
             return self.jerr(404, "no such run")
-        ip, _ = self.real_ip()
+        ip, local = self.real_ip()
+        why = run_open_err(rid, local)
+        if why:
+            return self.jerr(503 if why.startswith("busy") else 404, why)
         c = Client(ip)
         err = CLIENTS.add(c, replay=True)
         if err:
@@ -1995,6 +2032,8 @@ class H(http.server.BaseHTTPRequestHandler):
         if path == "/api/focus":
             return self.focus()
         if path in ("/api/floor/preview", "/api/floor/run"):
+            if A.visitor_cmds and "scenario" not in A.visitor_cmds.split(",") and not self.real_ip()[1]:
+                return self.jerr(403, "not open to visitors on this floor")   # security review Dec 14
             return self.floor(path.endswith("run"))
         if path == "/api/client_stat":
             return self.client_stat()

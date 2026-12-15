@@ -14,6 +14,36 @@ from harming the arm.
 native message passing. Simulated: the robot bodies, the camera pictures, the items and the rules they follow (a rules-based model, not a physics engine)
 (`world/worldsim.py`). There is no physical robot or arm.
 
+## Who it's for
+
+Mid-size e-commerce and parts warehouses that want goods-to-person robots without a team of integration engineers.
+Two things hurt them today:
+- **Items an arm can't pick.** Mixed totes always hold some item a picking arm fails on. Those go to a manual
+  station, and teaching the arm a new kind of item takes an engineer days.
+- **One fault stops everything.** In a monolithic control program one crash or stuck component can halt the floor.
+
+Verra answers both:
+- **Isolation.** Every robot and every arm is its own QNX process. When one crashes, the kernel tells the brain at once,
+  the area is held, and a new process takes over the same robot. The rest of the floor never stops. You can try it live:
+  "Stop a robot in traffic".
+- **Safety.** Any robot within 1.5 m of a person on the floor stops until the person moves away.
+- **Self-fixing picking.** When a kind of item keeps failing, AI agents write a new pick program in C, prove it beats
+  the current one on the same simulated totes, and deploy it to the running QNX floor, behind a fence that switches it
+  off after three bad answers. No engineer, no stop.
+
+One Raspberry Pi 5 runs the whole floor's control system in the live demo: the brain plus a real-time control process
+for each of the 60 robots and 8 arms. On a real floor each robot's process moves to the robot's own board; the messages
+stay the same.
+
+## Ready for real arms
+
+Each arm's process already contains the code to drive the servos of **QNX's own Baby Robot Arm** (a PCA9685 servo board over I2C, 50 Hz,
+`cell/src/servo_out.c`). With `--servo-out dry` it computes the six servo pulses live and sends them in its telemetry;
+the page shows them on each arm's card. With `--servo-out` and the board on the Pi's I2C bus, the same pulses drive the
+servos. We haven't connected a real arm yet.
+
+---
+
 A browser page shows the floor live in 3D. Visitors can send an order, stop a robot, walk onto the floor, and watch
 every process, chart and agent thread.
 
@@ -167,6 +197,19 @@ robot within 1.5 m of a person on the floor is stopped until the person moves aw
 | `film/` | Blender scripts that make the 3D models the page uses (`models_v2.py`, `build.py`, `export_glb.py`) |
 | `CONTRACT.md` | the full message and telemetry contract between all parts |
 | `docs/` | `QNX_BUILD_AND_RUN.md`: QNX version, targets, toolchain, image and run steps |
+
+## Test
+
+```sh
+tests/floor_test.sh      # Linux, about 2 minutes: a 12-robot floor with stand-in arms; one robot process is killed half way
+```
+It checks that orders get picked, that there are no collisions and no person-rule violations, and that the killed robot
+was restarted.
+
+## Learn from it
+
+- [Codelab: keep a robot fleet running when a robot process crashes](docs/codelab-restart-crashed-processes.md):
+  `name_attach`, bounded `MsgSend`, the disconnect pulse and `posix_spawn`, with Verra's own code.
 
 ## Build
 

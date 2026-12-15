@@ -37,6 +37,9 @@ static const double SPAN_DEG[6] = { 270, 270, 270, 180, 180, 180 };
 #define GRIP_OPEN_M     0.11                /* our widest finger opening (VS_F_MAXOPEN) maps to the open end */
 
 static int mode_dry;
+/* owner Dec 14: the latest pulses, sent in the joints telemetry so the page can show what this process drives */
+static pthread_mutex_t last_mx = PTHREAD_MUTEX_INITIALIZER; static int last_c[6], have_last;
+int servo_last(int c[6]) { pthread_mutex_lock(&last_mx); int h = have_last; if (h) memcpy(c, last_c, sizeof last_c); pthread_mutex_unlock(&last_mx); return h; }
 #ifdef __QNXNTO__
 static int fd = -1;
 #endif
@@ -94,8 +97,9 @@ static void *servo_thread(void *arg)
         arm_snapshot6(q, &t, &g);
         to_servo(q, s);
         int c[6]; for (int i = 0; i < 6; i++) c[i] = servo_count(i, s[i]);
+        pthread_mutex_lock(&last_mx); memcpy(last_c, c, sizeof c); have_last = 1; pthread_mutex_unlock(&last_mx);
         if (mode_dry) {
-            if (k++ % 25 == 0)                 /* twice a second */
+            if (k++ == 0)                       /* once: the pulses now go out in the joints telemetry */
                 printf("SERVO dry ch0..5 off-counts %d %d %d %d %d %d (on=500, 50 Hz)\n", c[0], c[1], c[2], c[3], c[4], c[5]);
             fflush(stdout);
             continue;

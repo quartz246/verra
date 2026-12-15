@@ -881,8 +881,10 @@ static void *joints(void *arg)
         double q[6]; v3 t; int g;
         if (!arm_snapshot6(q, &t, &g)) continue;
         /* v2.2: six joints of the scaled baby arm: yaw, shoulder, elbow, wrist pitch, wrist roll (rad), gripper opening (m) */
-        tele_send("joints", "\"cell\":%d,\"q\":[%.4f,%.4f,%.4f,%.4f,%.4f,%.4f],\"grip\":%d,\"tool\":[%.4f,%.4f,%.4f],\"eff\":\"%s\",\"arm\":\"%s\"",
-                  CELL, q[0], q[1], q[2], q[3], q[4], q[5], g, t.x, t.y, t.z, tool_name(cur_tool), arm_is_baby() ? "baby_x6.25" : "v1");
+        char sv[96] = ""; int c6[6];          /* owner Dec 14: with --servo-out, the six servo pulses this process drives */
+        if (SERVO_OUT && servo_last(c6)) snprintf(sv, sizeof sv, ",\"servo\":[%d,%d,%d,%d,%d,%d],\"servo_mode\":\"%s\"", c6[0], c6[1], c6[2], c6[3], c6[4], c6[5], strcmp(SERVO_OUT, "dry") ? "i2c" : "dry");
+        tele_send("joints", "\"cell\":%d,\"q\":[%.4f,%.4f,%.4f,%.4f,%.4f,%.4f],\"grip\":%d,\"tool\":[%.4f,%.4f,%.4f],\"eff\":\"%s\",\"arm\":\"%s\"%s",
+                  CELL, q[0], q[1], q[2], q[3], q[4], q[5], g, t.x, t.y, t.z, tool_name(cur_tool), arm_is_baby() ? "baby_x6.25" : "v1", sv);
     }
     return NULL;
 }

@@ -897,3 +897,18 @@ body.an2 #si .si-fold-note{font-weight:400;color:#0d6b5f;font-size:13px}
 body.an2 #pl-heat,body.an2 #pl-safe{grid-column:1/-1}
 body.an2 #pl-heat canvas{height:min(560px,52vw)}
 @media (max-width:800px){body.an2 #pl-heat canvas{height:62vw}}
+\n/* owner Dec 14: no film in the welcome popup; the tour panel takes the row */\n#vt-welcome .vt-w-main{grid-template-columns:1fr}\n
+/* public page: replay hidden (owner Dec 14); the page is always live */
+.replay,#replay-bar,body.lay2.rb-open .replay,body.lay2.is-replay .replay{display:none!important}
+#mode{pointer-events:none;cursor:default}
+#mode.lv-toggle::after{content:none!important;display:none!important}
+body.lay2 #mode::after{content:none!important}
+
+/* ---- owner Dec 14: servo board signals in the arm's focus card */
+.fc-servo{margin-top:10px}
+.fc-servo-g{display:grid;grid-template-columns:auto minmax(0,1fr) 92px;gap:5px 10px;align-items:center;font-size:13px}
+.fc-servo-g .sl{color:var(--ink-2)}
+.fc-servo-g .st{position:relative;height:10px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.fc-servo-g .st i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .1s linear}
+.fc-servo-g .sv{font-family:var(--mono);font-size:12px;text-align:right;color:var(--ink)}
+.fc-servo-p{margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
